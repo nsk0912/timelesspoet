@@ -483,17 +483,45 @@ hr {
         display: none;
     }
 
-    .jump {
+    /* Opens the contents in the same small window as the poems */
+    .jump.tooltip-section3 {
         display: block;
+        margin: 0;
+        border-bottom: 1px solid #000;
+    }
+
+    .jump > button {
         width: 100%;
-        height: 44px;
-        padding: 0 12px;
-        font: inherit;
+        padding: 10px 0;
         font-size: 16px;
-        color: inherit;
-        background: #fbffee;
-        border: 1px solid #000;
-        border-radius: 0;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .jump .custom-tooltip {
+        width: min(560px, 90vw);
+        padding-bottom: 24px;
+        font-size: 17px;
+        text-align: center;
+    }
+
+    .jump-list a {
+        display: block;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .jump-list a:last-child {
+        border-bottom: 0;
+    }
+
+    .jump-list.letters {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .jump-list.letters a {
+        border-bottom: 0;
     }
 
     .group:first-of-type h2 {
@@ -586,9 +614,8 @@ hr {
                 <div class="tooltip-section3 about">
                     <button type="button">About this project</button>
                     <div class="custom-tooltip">
-                        <p>Songs of Wonder and Melancholy<br>All poetry organized and translated by James Koetting</p>
-                        <p>Special thanks to Laurel Schwulst</p>
-                        <p>This project was developed during the workshop of Ultralight in NYC, Winter 2024.<br>Finalised in Winter 2026 by Nile Koetting.</p>
+                        <p>Songs of Wonder and Melancholy<br>All poetry organised and translated by James Koetting</p>
+                        <p>This project was developed during the workshop of Ultralight in NYC by Laurel Schwulst, Winter 2024.<br>Finalised in Winter 2026 by Nile Koetting.</p>
                     </div>
                 </div>
 
@@ -600,7 +627,10 @@ hr {
 
                 <div class="book">
                     <nav class="contents" aria-label="Contents"></nav>
-                    <select class="jump" id="jump" aria-label="Go to"></select>
+                    <div class="tooltip-section3 jump">
+                        <button type="button">Go to</button>
+                        <div class="custom-tooltip"><nav class="jump-list" aria-label="Go to"></nav></div>
+                    </div>
                     <div class="entries">
                     <div class="columns" aria-hidden="true"><span>Title</span><span>Original title</span><span>Poet</span><span>Period</span></div>
                     <section class="group" id="lolling-dreaming">
@@ -608,9 +638,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Lolling / Dreaming" data-title="Spring Dawn" data-poet="Meng Haoran" data-poet-zh="孟浩然" data-life="Tang, 689 - 740">
                             <button type="button"><span>Spring Dawn</span> <span lang="ja">春暁</span> <span>Meng Haoran</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春暁 | <span class="name">Spring Dawn</span><br>
-                            👤 猛浩然 | <span class="who">Meng Haoran (Tang, 689 - 740)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春暁 | <span class="name">Spring Dawn</span><br>
+                            猛浩然 | <span class="who">Meng Haoran (Tang, 689 - 740)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">春眠不覚暁<br>処処聞啼鳥<br>夜来風雨声<br>花落知多少</span><br><br>
                                 <span class="en">Come spring, the rays of dawn no longer wake<br>I hear the song the birds surrounding make<br>Then last night's tempest suddenly recall<br>And wonder whether fell the flowers all</span>
                                 <details>
@@ -622,9 +652,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Lolling / Dreaming" data-title="Summer Mood" data-poet="Su Shunqin" data-poet-zh="蘇舜欽" data-life="Northern Song, 1008 - 1048">
                             <button type="button"><span>Summer Mood</span> <span lang="ja">夏意</span> <span>Su Shunqin</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 夏意 | <span class="name">Summer Mood</span><br>
-                            👤 蘇舜欽 | <span class="who">Su Shunqin (Northern Song, 1008 - 1048)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            夏意 | <span class="name">Summer Mood</span><br>
+                            蘇舜欽 | <span class="who">Su Shunqin (Northern Song, 1008 - 1048)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">別院深深夏箪清<br>石榴開遍透簾明<br>樹陰満地日当午<br>夢覚流鶯時一声</span><br><br>
                                 <span class="en">On mat bamboo reclining deep within a yard serene<br>The pomegranate blossoms bright behind the hanging screen<br>The sun ascends to noon, the ground awash in pools of shade<br>My dream dispelled with warbling by a nightingale unseen</span>
                                 <details>
@@ -636,9 +666,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Lolling / Dreaming" data-title="Waking from a Nap on a Lazy Early Summer Day" data-poet="Yang Wanli" data-poet-zh="楊万里" data-life="Southern Song, 1127 - 1206">
                             <button type="button"><span>Waking from a Nap on a Lazy Early Summer Day</span> <span lang="ja">閑居初夏午睡起</span> <span>Yang Wanli</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 閑居初夏午睡起 | <span class="name">Waking from a Nap on a Lazy Early Summer Day</span><br>
-                            👤 楊万里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            閑居初夏午睡起 | <span class="name">Waking from a Nap on a Lazy Early Summer Day</span><br>
+                            楊万里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">梅子留酸軟歯牙<br>芭蕉分緑与窓紗<br>日長睡起無情思<br>閑看児童捉柳花</span><br><br>
                                 <span class="en">My teeth on edge from tartness that a bite of plum attends<br>The plantain frond a greenish tinge the silken curtain lends<br>From slumber on a sluggish day I wake in vacant mind<br>And idly watch the children catching fuzz the willow sends</span>
                                 <details>
@@ -650,9 +680,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Lolling / Dreaming" data-title="Impromptu Poem on a Summer Day" data-poet="Liu Zongyuan" data-poet-zh="柳宗元" data-life="Tang, 773 - 819">
                             <button type="button"><span>Impromptu Poem on a Summer Day</span> <span lang="ja">夏昼偶作</span> <span>Liu Zongyuan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 夏昼偶作 | <span class="name">Impromptu Poem on a Summer Day</span><br>
-                            👤 柳宗元 | <span class="who">Liu Zongyuan (Tang, 773 - 819)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            夏昼偶作 | <span class="name">Impromptu Poem on a Summer Day</span><br>
+                            柳宗元 | <span class="who">Liu Zongyuan (Tang, 773 - 819)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">南州溽暑酔如酒<br>隠几熟眠開北牖<br>日午独覚無余声<br>山童隔竹敲茶臼</span><br><br>
                                 <span class="en">Down south, the hot and humid air affects like too much drink<br>The windows north flung open, at my desk in sleep I sink<br>Round noon I wake alone, and not a single sound except,<br>Where boys are crushing tea leaves 'cross the way, a mortar's clink</span>
                                 <details>
@@ -664,9 +694,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Lolling / Dreaming" data-title="Casual Ode in Summer Heat" data-poet="Su Shunqin" data-poet-zh="蘇舜欽" data-life="Northern Song, 1008 - 1048">
                             <button type="button"><span>Casual Ode in Summer Heat</span> <span lang="ja">暑中閑詠</span> <span>Su Shunqin</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 暑中閑詠 | <span class="name">Casual Ode in Summer Heat</span><br>
-                            👤 蘇舜欽 | <span class="who">Su Shunqin (Northern Song, 1008 - 1048)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            暑中閑詠 | <span class="name">Casual Ode in Summer Heat</span><br>
+                            蘇舜欽 | <span class="who">Su Shunqin (Northern Song, 1008 - 1048)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">嘉果浮沈酒半醺<br>床頭書冊乱紛紛<br>北軒涼吹開疎竹<br>臥看青天行白雲</span><br><br>
                                 <span class="en">Delicious fruit in water chilled, my head aswim in wine<br>Upon my bed, the books outspread, less order and design<br>Some breezes, parting sparse bamboo, blow through the window north<br>I watch the clouds of white traverse the skies of blue, supine</span>
                                 <details>
@@ -678,9 +708,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Lolling / Dreaming" data-title="Spring Dream" data-poet="Cen Shen" data-poet-zh="岑参" data-life="Tang, 715 - 770">
                             <button type="button"><span>Spring Dream</span> <span lang="ja">春夢</span> <span>Cen Shen</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春夢 | <span class="name">Spring Dream</span><br>
-                            👤 岑参 | <span class="who">Cen Shen (715 - 770)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春夢 | <span class="name">Spring Dream</span><br>
+                            岑参 | <span class="who">Cen Shen (715 - 770)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">洞房昨夜春風起，<br>遙憶美人湘江水。<br>枕上片時春夢中，<br>行盡江南數千里。</span><br><br>
                                 <span class="en">Last night, my bedroom rattled when a vernal wind arose<br>I then recalled a distant friend down where the Xiangjiang flows<br>My head upon the pillow, in a fleeting dream my heart<br>Went many thousand leagues to all the parts the Yangtse goes</span>
                                 <details>
@@ -695,9 +725,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Parting" data-title="The Farewell" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>The Farewell</span> <span lang="ja">送別</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 送別 | <span class="name">The Farewell</span><br>
-                            👤 王維 | <span class="who">Wang Wei</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            送別 | <span class="name">The Farewell</span><br>
+                            王維 | <span class="who">Wang Wei</span><br>
+                            <br>
                                 <span class="zh" lang="ja">下馬飲君酒<br>問君何所之<br>君言不得意<br>帰臥南山陲<br>但去莫復問<br>白雲無尽時</span><br><br>
                                 <span class="en">Let me dismount and share a cup with you<br>And hear about where you are going to<br>"My hopes and dreams have all been dashed," you say<br>"Within the hills down south I'll hide away"<br>Then fare thee well, no more shall I inquire<br>And never will the clouds of white expire</span>
                                 <details>
@@ -709,9 +739,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Parting" data-title="Offering Wine" data-poet="Yu Buling" data-poet-zh="于武陵" data-life="Tang, 810 - ?">
                             <button type="button"><span>Offering Wine</span> <span lang="ja">勧酒</span> <span>Yu Buling</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 勧酒 | <span class="name">Offering Wine</span><br>
-                            👤 于武陵 | <span class="who">Yu Buling (Tang, 810 - ?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            勧酒 | <span class="name">Offering Wine</span><br>
+                            于武陵 | <span class="who">Yu Buling (Tang, 810 - ?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">勧君金屈巵<br>満酌不須辞<br>花発多風雨<br>人生足別離</span><br><br>
                                 <span class="en">The golden cup I offer thee, with wine<br>To brim filled up, a friend should not decline<br>A bloom, once bloomed, must many storms endure<br>And we to parting must ourselves resign</span>
                                 <details>
@@ -723,9 +753,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Parting" data-title="Farewell at Xie Pavilion" data-poet="Xu Hun" data-poet-zh="許渾" data-life="Tang, 791 - 854">
                             <button type="button"><span>Farewell at Xie Pavilion</span> <span lang="ja">謝亭送別</span> <span>Xu Hun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 謝亭送別 | <span class="name">Farewell at Xie Pavilion</span><br>
-                            👤 許渾 | <span class="who">Xu Hun (Tang, 791 - 854)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            謝亭送別 | <span class="name">Farewell at Xie Pavilion</span><br>
+                            許渾 | <span class="who">Xu Hun (Tang, 791 - 854)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">労歌一曲解行舟<br>紅葉青山水急流<br>日暮酒醒人已遠<br>満天風雨下西楼</span><br><br>
                                 <span class="en">With parting song, the vessel, casting off, proceeds to go<br>The crimson leaves, the hillside green, the river's rapid flow<br>At eve I wake from drunken nap, the man already far<br>Descend the western tow'r, all wind and rain the sky below</span>
                                 <details>
@@ -737,9 +767,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Parting" data-title="The Farewell" data-poet="Yu Xuanji" data-poet-zh="魚玄機" data-life="Tang, 844? - 868">
                             <button type="button"><span>The Farewell</span> <span lang="ja">送別</span> <span>Yu Xuanji</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 送別 | <span class="name">The Farewell</span><br>
-                            👤 魚玄機 | <span class="who">Yu Xuanji (Tang, 844? - 868)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            送別 | <span class="name">The Farewell</span><br>
+                            魚玄機 | <span class="who">Yu Xuanji (Tang, 844? - 868)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">秦樓幾夜愜心期<br>不料仙郎有別離<br>睡覺莫言雲去處<br>殘燈一醆野蛾飛</span><br><br>
                                 <span class="en">Some tender nights we spent indulging sentiments the same<br>So stunned am I to hear my prince that part we must proclaim<br>Its dream now dashed, don't ask this cloud in drifting whither bound<br>By dying lamp a wayward moth is flitting near the flame</span>
                                 <details>
@@ -751,9 +781,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Parting" data-title="Farewell to Wei Canjun at Danyang" data-poet="Yan Wei" data-poet-zh="厳維" data-life="Tang, ? - 780">
                             <button type="button"><span>Farewell to Wei Canjun at Danyang</span> <span lang="ja">丹陽送韋参軍</span> <span>Yan Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 丹陽送韋参軍 | <span class="name">Farewell to Wei Canjun at Danyang</span><br>
-                            👤 厳維 | <span class="who">Yan Wei (Tang, ? - 780)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            丹陽送韋参軍 | <span class="name">Farewell to Wei Canjun at Danyang</span><br>
+                            厳維 | <span class="who">Yan Wei (Tang, ? - 780)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">丹陽郭裏送行舟<br>一別心知両地秋<br>日晩江南望江北<br>寒鴉飛尽水悠悠</span><br><br>
                                 <span class="en">From Danyang's walls within I watched the boat begin to go<br>And once apart, a separated fall our hearts shall know<br>When looking river north from river south at eventide<br>The chilling skies bereft of crows, the Yangtze's boundless flow</span>
                                 <details>
@@ -765,9 +795,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Parting" data-title="The Parting - second of two poems" data-poet="Du Mu" data-poet-zh="杜牧" data-life="Tang, 803 - 852">
                             <button type="button"><span>The Parting - second of two poems</span> <span lang="ja">贈別二首其二</span> <span>Du Mu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 贈別二首其二 | <span class="name">The Parting - second of two poems</span><br>
-                            👤 杜牧 | <span class="who">Du Mu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            贈別二首其二 | <span class="name">The Parting - second of two poems</span><br>
+                            杜牧 | <span class="who">Du Mu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">多情却似総無情<br>唯覚尊前笑不成<br>蝋燭有心還惜別<br>替人垂涙到天明</span><br><br>
                                 <span class="en">To feel so much you feel at end as if to feeling numb<br>We drink, and yet, our lips, I think, could not a smile become<br>The candle seems to have a heart and pity this farewell<br>Til dawn, on our behalf, shall dribble waxen tears therefrom</span>
                                 <details>
@@ -779,9 +809,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Parting" data-title="Sending Officer Pei Off to Jizhou" data-poet="Liu Changqing" data-poet-zh="劉長卿" data-life="Tang, ca. 709 - 785">
                             <button type="button"><span>Sending Officer Pei Off to Jizhou</span> <span lang="ja">重送裴郎中貶吉州</span> <span>Liu Changqing</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 重送裴郎中貶吉州 | <span class="name">Sending Officer Pei Off to Jizhou</span><br>
-                            👤 劉長卿 | <span class="who">Liu Changqing (Tang, ca. 709 - 785)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            重送裴郎中貶吉州 | <span class="name">Sending Officer Pei Off to Jizhou</span><br>
+                            劉長卿 | <span class="who">Liu Changqing (Tang, ca. 709 - 785)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">猿啼客散暮江頭<br>人自傷心水自流<br>同作逐臣君更遠<br>青山萬里一孤舟</span><br><br>
                                 <span class="en">Come eve, when monkeys howl, the dock vacated by the throng<br>The river still must run, and man, with sorrow get along<br>We're banished both, but yours, the destination more remote<br>Through hills ten-thousand leagues upstream, upon a friendless boat</span>
                                 <details>
@@ -796,9 +826,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Drinking" data-title="Liangzhou Song" data-poet="Wang Han" data-poet-zh="王翰" data-life="Tang, early 8th century">
                             <button type="button"><span>Liangzhou Song</span> <span lang="ja">涼州詞</span> <span>Wang Han</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 涼州詞 | <span class="name">Liangzhou Song</span><br>
-                            👤 王翰 | <span class="who">Wang Han (Tang, early 8th century)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            涼州詞 | <span class="name">Liangzhou Song</span><br>
+                            王翰 | <span class="who">Wang Han (Tang, early 8th century)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">葡萄美酒夜光杯，<br>欲饮琵琶马上催。<br>醉卧沙场君莫笑，<br>古来征战几人回。</span><br><br>
                                 <span class="en">A cup of glowing stone awash with wine of grapevine fruit<br>My urge to drink a-whetted by the strains of horseback lute<br>Don't laugh if, drunk, I fall asleep upon this dune of sand<br>For few the soldiers who return to see their native land</span>
                                 <details>
@@ -810,9 +840,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Drinking" data-title="Written While Drunk" data-poet="Zhang Yue" data-poet-zh="張説" data-life="Tang, 667 - 730">
                             <button type="button"><span>Written While Drunk</span> <span lang="ja">酔中作</span> <span>Zhang Yue</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 酔中作 | <span class="name">Written While Drunk</span><br>
-                            👤 張説 | <span class="who">Zhang Yue (667 - 730)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            酔中作 | <span class="name">Written While Drunk</span><br>
+                            張説 | <span class="who">Zhang Yue (667 - 730)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">酔後方知楽<br>弥勝未酔時<br>動容皆是舞<br>出語総成詩</span><br><br>
                                 <span class="en">Of pleasure naught I knew 'til tasting wine<br>Sobriety has nothing like its trance<br>When ev'ry movement made becomes a dance<br>Each utterance, of poetry a line</span>
                                 <details>
@@ -824,9 +854,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Drinking" data-title="Composed While Drunk on June 27, on Lake-View Tower" data-poet="Su Shi" data-poet-zh="蘇軾" data-life="Northern Song, 1037 - 1101">
                             <button type="button"><span>Composed While Drunk on June 27, on Lake-View Tower</span> <span lang="ja">六月二十七日望湖楼酔書</span> <span>Su Shi</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 六月二十七日望湖楼酔書 | <span class="name">Composed While Drunk on June 27, on Lake-View Tower</span><br>
-                            👤 蘇軾 | <span class="who">Su Shi (Northern Song, 1037 - 1101)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            六月二十七日望湖楼酔書 | <span class="name">Composed While Drunk on June 27, on Lake-View Tower</span><br>
+                            蘇軾 | <span class="who">Su Shi (Northern Song, 1037 - 1101)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">黒雲翻墨未遮山<br>白雨跳珠乱入船<br>巻地風来忽吹散<br>望湖楼下水如天</span><br><br>
                                 <span class="en">Like ink were spilled the clouds of black, about to shroud the hill<br>When raindrops big and white as pearls the boat began to fill<br>Til there arose a mighty gale that wiped the heavens dry<br>Which made the lake below the tow'r a picture of the sky</span>
                                 <details>
@@ -838,9 +868,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Drinking" data-title="Spring in Changan" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Spring in Changan</span> <span lang="ja">長安春</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 長安春 | <span class="name">Spring in Changan</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            長安春 | <span class="name">Spring in Changan</span><br>
+                            白居易 | <span class="who">Bai Juyi</span><br>
+                            <br>
                                 <span class="zh" lang="ja">青門柳枝軟無力<br>東風吹作黄金色<br>街東酒薄酔易醒<br>満眼春愁銷不得</span><br><br>
                                 <span class="en">The willows dangling listlessly, the gate of greenish blue<br>The eastern wind by blowing turns their buds a golden hue<br>The drunk of wat'ry east-side wine too quick to dissipate<br>Nor strong enough to all the gloom of spring obliterate</span>
                                 <details>
@@ -852,9 +882,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Drinking" data-title="Drinking Wine" data-poet="Tao Yuanming" data-poet-zh="陶淵明" data-life="Eastern Jin dynasty, 365 - 427">
                             <button type="button"><span>Drinking Wine</span> <span lang="ja">飲酒 - 五</span> <span>Tao Yuanming</span> <span>Eastern Jin</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 飲酒 - 五 | <span class="name">Drinking Wine</span><br>
-                            👤 陶淵明 | <span class="who">Tao Yuanming (Eastern Jin dynasty, 365 - 427)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            飲酒 - 五 | <span class="name">Drinking Wine</span><br>
+                            陶淵明 | <span class="who">Tao Yuanming (Eastern Jin dynasty, 365 - 427)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">結廬在人境<br>而無車馬喧<br>問君何能爾<br>心遠地自偏<br>採菊東籬下<br>悠然見南山<br>山気日夕佳<br>飛鳥相與還<br>此中有真意<br>欲辨已忘言</span><br><br>
                                 <span class="en">My hermitage within the human ken<br>Yet free of clatt'ring cart and horse's neigh<br>Although impossible this may appear<br>With distanced heart, my hut is far away<br>I pick some mums by eastern brushwood fence<br>At southern mountains gaze the live-long day<br>Whose peaks their most majestic look at dusk<br>When birds to nests return in flock array<br>Herein is hid the meaning true of things<br>Which I'd describe but know not how to say</span>
                                 <details>
@@ -866,9 +896,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Drinking" data-title="Drinking with a Hermit in the Hills" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>Drinking with a Hermit in the Hills</span> <span lang="ja">山中与幽人対酌</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 山中与幽人対酌 | <span class="name">Drinking with a Hermit in the Hills</span><br>
-                            👤 李白 | <span class="who">Li Bai</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            山中与幽人対酌 | <span class="name">Drinking with a Hermit in the Hills</span><br>
+                            李白 | <span class="who">Li Bai</span><br>
+                            <br>
                                 <span class="zh" lang="ja">両人対酌山花開<br>一杯一杯復一杯<br>我酔欲眠卿且去<br>明朝有意包琴来</span><br><br>
                                 <span class="en">We sit and share a jug, the hillside flow'rs in bloom to boot<br>One cup, one more, and yet one more, as many as us suit<br>Should I commence a drunken doze, by all means take your leave<br>But if you please, come back the morn, and bring along your lute!</span>
                                 <details>
@@ -883,9 +913,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Not connecting" data-title="Failure to Meet a Friend on a Visit to See His Garden" data-poet="Ye Shaoweng" data-poet-zh="葉紹翁" data-life="? - ?, Southern Song">
                             <button type="button"><span>Failure to Meet a Friend on a Visit to See His Garden</span> <span lang="ja">遊園不值</span> <span>Ye Shaoweng</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 遊園不值 | <span class="name">Failure to Meet a Friend on a Visit to See His Garden</span><br>
-                            👤 葉紹翁 | <span class="who">Ye Shaoweng (? - ?, Southern Song)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            遊園不值 | <span class="name">Failure to Meet a Friend on a Visit to See His Garden</span><br>
+                            葉紹翁 | <span class="who">Ye Shaoweng (? - ?, Southern Song)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">応憐屐齒印蒼苔<br>小扣柴扉久不開<br>春色満園関不住<br>一枝紅杏出墻来</span><br><br>
                                 <span class="en">Perhaps he's loath to let my clogs the mossy carpet mar<br>I knock and wait but no one will the rustic gate unbar<br>The hues of spring suffuse the grounds, wherein they won't stay walled<br>For o'er the top a branch of blushing apricot has crawled</span>
                                 <details>
@@ -897,9 +927,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Not connecting" data-title="Failing to Meet a Hermit on a Visit to his Home" data-poet="Jia Dao" data-poet-zh="賈島" data-life="Tang, 779 - 843">
                             <button type="button"><span>Failing to Meet a Hermit on a Visit to his Home</span> <span lang="ja">尋隠者不遇</span> <span>Jia Dao</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 尋隠者不遇 | <span class="name">Failing to Meet a Hermit on a Visit to his Home</span><br>
-                            👤 賈島 | <span class="who">Jia Dao (Tang, 779 - 843)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            尋隠者不遇 | <span class="name">Failing to Meet a Hermit on a Visit to his Home</span><br>
+                            賈島 | <span class="who">Jia Dao (Tang, 779 - 843)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">松下問童子<br>言師采薬去<br>只在此山中<br>雲深不知処</span><br><br>
                                 <span class="en">I ask his servant 'neath the pine trees there<br>"The Master's gath'ring herbs," the boy replies<br>He must be in the hills before my eyes<br>But thick the clouds, and no idea where</span>
                                 <details>
@@ -914,9 +944,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Grieving" data-title="The Mum Pillow" data-poet="Lu You" data-poet-zh="陸游" data-life="Southern Song, 1125 - 1210">
                             <button type="button"><span>The Mum Pillow</span> <span lang="ja">菊枕</span> <span>Lu You</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 菊枕 | <span class="name">The Mum Pillow</span><br>
-                            👤 陸游 | <span class="who">Lu You (Southern Song, 1125 - 1210)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            菊枕 | <span class="name">The Mum Pillow</span><br>
+                            陸游 | <span class="who">Lu You (Southern Song, 1125 - 1210)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">采得黄花作枕囊<br>曲屏深幌悶幽香<br>唤回四十三年夢<br>灯暗無人説断腸</span><br><br>
                                 <span class="en">I plucked some yellow mums and in my pillow them dispose<br>The folding screen and curtain set, their fragrance to enclose<br>I conjure up a scene of three and forty years ago<br>None there to share this wrenching grief, and faint the lamplight glows</span>
                                 <details>
@@ -928,9 +958,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Grieving" data-title="Mourning my Mother-in-Law" data-poet="Liao Yunjin" data-poet-zh="廖雲錦" data-life="Qing, active 1821 - 1850">
                             <button type="button"><span>Mourning my Mother-in-Law</span> <span lang="ja">哭姑</span> <span>Liao Yunjin</span> <span>Qing</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 哭姑 | <span class="name">Mourning my Mother-in-Law</span><br>
-                            👤 廖雲錦 | <span class="who">Liao Yunjin (Qing, active 1821 - 1850)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            哭姑 | <span class="name">Mourning my Mother-in-Law</span><br>
+                            廖雲錦 | <span class="who">Liao Yunjin (Qing, active 1821 - 1850)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">禁寒惜暖十余春<br>往事回頭倍愴神<br>幾度登楼親視膳<br>掲開幃幕已無人</span><br><br>
                                 <span class="en">I kept out cold and kept in warmth for winters more than ten<br>It multiplies my sorrow to recall the days back when<br>How many times with tray of food in hand I climbed the stair!<br>And now to lift the curtain 'round the bed, and no one's there!</span>
                                 <details>
@@ -942,9 +972,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Grieving" data-title="Chen Garden" data-poet="Lu You" data-poet-zh="陸游" data-life="Southern Song, 1125 - 1210">
                             <button type="button"><span>Chen Garden</span> <span lang="ja">沈園</span> <span>Lu You</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 沈園 | <span class="name">Chen Garden</span><br>
-                            👤 陸游 | <span class="who">Lu You (Southern Song, 1125 - 1210)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            沈園 | <span class="name">Chen Garden</span><br>
+                            陸游 | <span class="who">Lu You (Southern Song, 1125 - 1210)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">夢断香銷四十年<br>沈園柳老不飛綿<br>此身行作稽山土<br>猶弔遺蹤一泫然</span><br><br>
                                 <span class="en">Ah, dashed the dream and flown the scent of forty years before<br>The garden willows, aged too, release no fuzzy spore<br>This body soon shall clods of earth on Huiji Mount become<br>Yet here it keeps returning to recall and weep once more</span>
                                 <details>
@@ -956,9 +986,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Grieving" data-title="Mourning My Younger Daughter Xiangzhen" data-poet="Yuan Zhen" data-poet-zh="元稹" data-life="Tang, 779 - 831">
                             <button type="button"><span>Mourning My Younger Daughter Xiangzhen</span> <span lang="ja">哭小女降真</span> <span>Yuan Zhen</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 哭小女降真 | <span class="name">Mourning My Younger Daughter Xiangzhen</span><br>
-                            👤 元稹 | <span class="who">Yuan Zhen (Tang, 779 - 831)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            哭小女降真 | <span class="name">Mourning My Younger Daughter Xiangzhen</span><br>
+                            元稹 | <span class="who">Yuan Zhen (Tang, 779 - 831)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">雨点軽沤風復驚<br>偶来何事去何情<br>浮生未到無生地<br>暫到人間又一生</span><br><br>
                                 <span class="en">The raindrop bubbles bursting, even gusts give me a start<br>We happen here to come for what and then for what depart?<br>A flitting soul could never reach the level free of birth<br>And so arrives for yet another fleeting life on earth</span>
                                 <details>
@@ -973,9 +1003,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Describing" data-title="Spring Night" data-poet="Su Shi" data-poet-zh="蘇軾" data-life="Northern Song, 1037 - 1101">
                             <button type="button"><span>Spring Night</span> <span lang="ja">春夜</span> <span>Su Shi</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春夜 | <span class="name">Spring Night</span><br>
-                            👤 蘇軾 | <span class="who">Su Shi (Northern Song, 1037 - 1101)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春夜 | <span class="name">Spring Night</span><br>
+                            蘇軾 | <span class="who">Su Shi (Northern Song, 1037 - 1101)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">春宵一刻值千金<br>花有清香月有陰<br>歌管楼台声細細<br>鞦韆院落夜沈沈</span><br><br>
                                 <span class="en">A moment on a springtime night is worth a pot of gold<br>The flowers float their fragrant scents, the moon with clouds bestoled<br>The inns once filled with song and music hushed and quiet get<br>The garden swing hangs limp in darkness deep, and deeper yet</span>
                                 <details>
@@ -987,9 +1017,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Describing" data-title="Early Departure from Baidi" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>Early Departure from Baidi</span> <span lang="ja">早発白帝城</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 早発白帝城 | <span class="name">Early Departure from Baidi</span><br>
-                            👤 李白 | <span class="who">Li Bai (Tang, 701 - 762)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            早発白帝城 | <span class="name">Early Departure from Baidi</span><br>
+                            李白 | <span class="who">Li Bai (Tang, 701 - 762)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">朝辞白帝彩雲间<br>千里江陵一日還<br>两岸猿声啼不住<br>軽舟已過万重山</span><br><br>
                                 <span class="en">'Neath clouds still dabbed by Dawn, from Emp'rer White we pulled away<br>The docking back a thousand leagues we'll make in just one day<br>Along the gorge’s banks the monkey’s never-ceasing cry<br>A million crags our little craft’s already glided by</span>
                                 <details>
@@ -1001,9 +1031,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Describing" data-title="Night Mooring at Maple Bridge" data-poet="Zhang Ji" data-poet-zh="張継" data-life="Tang, 8th century">
                             <button type="button"><span>Night Mooring at Maple Bridge</span> <span lang="ja">風橋夜泊</span> <span>Zhang Ji</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 風橋夜泊 | <span class="name">Night Mooring at Maple Bridge</span><br>
-                            👤 張継 | <span class="who">Zhang Ji (Tang, 8th century)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            風橋夜泊 | <span class="name">Night Mooring at Maple Bridge</span><br>
+                            張継 | <span class="who">Zhang Ji (Tang, 8th century)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">月落烏啼霜満天<br>江楓漁火対愁眠<br>古蘇城外寒山寺<br>夜中鐘声到客船</span><br><br>
                                 <span class="en">The sinking moon and cawing crows and frost across the skies<br>'Neath river maples, fishing fires disturb a doleful doze<br>Outside the ancient walls of Su an ancient temple lies<br>Whose bell when struck at midnight breaks the lonely boat's repose</span>
                                 <details>
@@ -1015,9 +1045,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Describing" data-title="Spring South of the Yangtze" data-poet="Du Mu" data-poet-zh="杜牧" data-life="Tang, 803 - 852">
                             <button type="button"><span>Spring South of the Yangtze</span> <span lang="ja">江南春絶句</span> <span>Du Mu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 江南春絶句 | <span class="name">Spring South of the Yangtze</span><br>
-                            👤 杜牧 | <span class="who">Du Mu (Tang, 803 - 852)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            江南春絶句 | <span class="name">Spring South of the Yangtze</span><br>
+                            杜牧 | <span class="who">Du Mu (Tang, 803 - 852)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">千里鶯啼緑映紅<br>水村山郭酒旗風<br>南朝四百ハ十寺<br>多少楼台煙雨中</span><br><br>
                                 <span class="en">All over, larks and blooms whose red looks redder 'gainst the green<br>In lake and hillside hamlets, flags of taverns dot the scene<br>Four-hundred-eighty temples did the southern kingdoms build<br>Some tow’rs I spot through mist, as if with smoke the air were filled</span>
                                 <details>
@@ -1029,9 +1059,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Describing" data-title="View of the Mount Lu Waterfall" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>View of the Mount Lu Waterfall</span> <span lang="ja">望廬山瀑布</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 望廬山瀑布 | <span class="name">View of the Mount Lu Waterfall</span><br>
-                            👤 李白 | <span class="who">Li Bai</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            望廬山瀑布 | <span class="name">View of the Mount Lu Waterfall</span><br>
+                            李白 | <span class="who">Li Bai</span><br>
+                            <br>
                                 <span class="zh" lang="ja">日照香炉生紫煙<br>遥看瀑布挂長川<br>飛流直下三千尺<br>疑是銀河落九天</span><br><br>
                                 <span class="en">The sunlit Incense Burner Peak, with purplish wisp bestowed<br>Afar, the falls a long suspended river look to be<br>The flying current diving down a thousand feet times three<br>As if the Milky Way from seventh heaven overflowed!</span>
                                 <details>
@@ -1043,9 +1073,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Describing" data-title="Qingming" data-poet="Du Mu" data-poet-zh="杜牧" data-life="Tang, 803 - 852">
                             <button type="button"><span>Qingming</span> <span lang="ja">清明</span> <span>Du Mu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 清明 | <span class="name">Qingming</span><br>
-                            👤 杜牧 | <span class="who">Du Mu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            清明 | <span class="name">Qingming</span><br>
+                            杜牧 | <span class="who">Du Mu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">清明時節雨紛紛<br>路上行人欲断魂<br>借問酒家何処有<br>牧童遥指杏花村</span><br><br>
                                 <span class="en">The days to visit graves, a steady drizzle coming down<br>But on the road am I, my soul at desperation's brink<br>And ask a passing cowherd where a man can get a drink<br>Who indicates, beside yon grove of apricot, a town</span>
                                 <details>
@@ -1057,9 +1087,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Describing" data-title="Levee Song - 1" data-poet="Liu Yuxi" data-poet-zh="劉禹錫" data-life="Tang, 772 - 842">
                             <button type="button"><span>Levee Song - 1</span> <span lang="ja">堤上行 - 1</span> <span>Liu Yuxi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 堤上行 - 1 | <span class="name">Levee Song - 1</span><br>
-                            👤 劉禹錫 | <span class="who">Liu Yuxi (Tang, 772 - 842)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            堤上行 - 1 | <span class="name">Levee Song - 1</span><br>
+                            劉禹錫 | <span class="who">Liu Yuxi (Tang, 772 - 842)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">酒旗相望大堤頭<br>堤下連檣堤上楼<br>日暮行人争渡急<br>槳聲幽軋滿中流</span><br><br>
                                 <span class="en">Along the massive levee, flags of taverns in a row<br>A line of pleasure-inns on top, the jostling ships below<br>As eve approaches people vie to board a boat across<br>The creak of oarlocks fills the air once out into the flow</span>
                                 <details>
@@ -1071,9 +1101,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Describing" data-title="River Snow" data-poet="Liu Zongyuan" data-poet-zh="柳宗元" data-life="Tang, 773 - 819">
                             <button type="button"><span>River Snow</span> <span lang="ja">江雪</span> <span>Liu Zongyuan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 江雪 | <span class="name">River Snow</span><br>
-                            👤 柳宗元 | <span class="who">Liu Zongyuan (Tang, 773 - 819)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            江雪 | <span class="name">River Snow</span><br>
+                            柳宗元 | <span class="who">Liu Zongyuan (Tang, 773 - 819)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">千山鳥飛絶<br>萬徑人蹤滅<br>孤舟簑笠翁<br>獨釣寒江雪</span><br><br>
                                 <span class="en">A thousand hills, and not a bird has flown<br>A myr'ad paths, their tracks all over-blown<br>Aboard a skiff, with coat and cap of straw<br>In cold and snow, an old man fishing, lone</span>
                                 <details>
@@ -1085,9 +1115,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Describing" data-title="Yu Garden" data-poet="Shang Jinglan" data-poet-zh="商景蘭" data-life="Qing, 1605 - 1676">
                             <button type="button"><span>Yu Garden</span> <span lang="ja">寓園</span> <span>Shang Jinglan</span> <span>Qing</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 寓園 | <span class="name">Yu Garden</span><br>
-                            👤 商景蘭 | <span class="who">Shang Jinglan (Qing, 1605 - 1676)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            寓園 | <span class="name">Yu Garden</span><br>
+                            商景蘭 | <span class="who">Shang Jinglan (Qing, 1605 - 1676)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">旧荒涼苑地<br>重来倍有情<br>満園梅綻白<br>両岸柳舒青<br>芳草叢叢発<br>飛泉処処鳴<br>晩鴉催日暮<br>還傍月光行</span><br><br>
                                 <span class="en">The garden old, although a sorry sight<br>Revisited, seems twice as much to mean<br>The precincts full of plum-tree blossoms white<br>On both the banks, the willow branches green<br>The fragrant flora left to wildly thrive<br>Cascading water ev'rywhere resounds<br>At eve caw crows for twilight to arrive<br>Then I, by moonlight guided, leave the grounds</span>
                                 <details>
@@ -1099,9 +1129,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Describing" data-title="Crossing the River at Baijia - 3" data-poet="Yang Wanli" data-poet-zh="楊万里" data-life="Southern Song, 1127 - 1206">
                             <button type="button"><span>Crossing the River at Baijia - 3</span> <span lang="ja">過百家渡 - 其三</span> <span>Yang Wanli</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 過百家渡 - 其三 | <span class="name">Crossing the River at Baijia - 3</span><br>
-                            👤 楊萬里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            過百家渡 - 其三 | <span class="name">Crossing the River at Baijia - 3</span><br>
+                            楊萬里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">柳子祠前春已殘，<br>新晴特地却春寒。<br>疎籬不與花爲護，<br>只爲蛛絲作網竿</span><br><br>
                                 <span class="en">Before the master poet's shrine, and spring about to die<br>Its chill delib'rately expelled by newborn clear-blue sky<br>The tattered brushwood fence no longer shelters blooms from wind<br>Just looms for weaving spiders now are all it can supply</span>
                                 <details>
@@ -1113,9 +1143,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Describing" data-title="Summer Day in the Hills" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>Summer Day in the Hills</span> <span lang="ja">夏日山中</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 夏日山中 | <span class="name">Summer Day in the Hills</span><br>
-                            👤 李白 | <span class="who">Li Bai</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            夏日山中 | <span class="name">Summer Day in the Hills</span><br>
+                            李白 | <span class="who">Li Bai</span><br>
+                            <br>
                                 <span class="zh" lang="ja">懶搖白羽扇<br>裸袒青林中<br>脱巾掛石壁<br>露頂灑松風</span><br><br>
                                 <span class="en">Too hot the fan of feathers white to ply<br>Instead my chest in forest green I bare<br>My cap remove and hang on stony wall<br>And let refreshing breezes rinse my hair</span>
                                 <details>
@@ -1127,9 +1157,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Describing" data-title="Running into Snow and Staying near Mount Furong" data-poet="Liu Changqing" data-poet-zh="劉長卿" data-life="Tang, ca. 709 - 785">
                             <button type="button"><span>Running into Snow and Staying near Mount Furong</span> <span lang="ja">逢雪宿芙蓉山主人</span> <span>Liu Changqing</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 逢雪宿芙蓉山主人 | <span class="name">Running into Snow and Staying near Mount Furong</span><br>
-                            👤 劉長卿 | <span class="who">Liu Changqing (Tang, 709? - 785?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            逢雪宿芙蓉山主人 | <span class="name">Running into Snow and Staying near Mount Furong</span><br>
+                            劉長卿 | <span class="who">Liu Changqing (Tang, 709? - 785?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">日暮蒼山遠<br>天寒白屋貧<br>柴門聞犬吠<br>風雪夜帰人</span><br><br>
                                 <span class="en">The distant mountains blue, the day at end<br>In cold, a shabby inn the night to spend<br>Awakened by a barking at the gate<br>Comes someone back in wind and snow this late</span>
                                 <details>
@@ -1141,9 +1171,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Describing" data-title="Impromptu Poem in a River Town" data-poet="Sikong Shu" data-poet-zh="司空曙" data-life="Tang, ca. 720 - 790">
                             <button type="button"><span>Impromptu Poem in a River Town</span> <span lang="ja">江村即事</span> <span>Sikong Shu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 江村即事 | <span class="name">Impromptu Poem in a River Town</span><br>
-                            👤 司空曙 | <span class="who">Sikong Shu (Tang, ca. 720 - 790)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            江村即事 | <span class="name">Impromptu Poem in a River Town</span><br>
+                            司空曙 | <span class="who">Sikong Shu (Tang, ca. 720 - 790)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">釣罷歸來不繋船<br>江村月落正堪眠<br>縱然一夜風吹去<br>只在蘆花淺水邊</span><br><br>
                                 <span class="en">From fishing I return, the boat at bank untied I keep<br>A river town, the moon well down, conditions good for sleep<br>And even should the winds throughout the night decide to blow<br>I'll find it midst the flow'ring reeds, in water not so deep</span>
                                 <details>
@@ -1155,9 +1185,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Describing" data-title="Winterscape" data-poet="Yu Liangshi" data-poet-zh="于良史" data-life="Tang, ca. 735 - 810">
                             <button type="button"><span>Winterscape</span> <span lang="ja">冬日野望</span> <span>Yu Liangshi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 冬日野望 | <span class="name">Winterscape</span><br>
-                            👤 于良史 | <span class="who">Yu Liangshi (Tang, ca. 735 - 810)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            冬日野望 | <span class="name">Winterscape</span><br>
+                            于良史 | <span class="who">Yu Liangshi (Tang, ca. 735 - 810)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">地際朝陽満<br>天辺宿霧収<br>風兼残雪起<br>河帯断冰流<br>北闕馳心極<br>南図尚旅遊<br>登臨思不巳<br>何処可消憂</span><br><br>
                                 <span class="en">From terra's edge, the morning rays outspread<br>To heaven's rim, of evening mists dispose<br>Remaining snows the wind, arising, stirs<br>With blocks of broken ice the river flows<br>In northern capital my heart abides<br>But still in southern parts to roam I choose<br>Ascend the height, a thousand thoughts in head<br>And wonder where this sorrow I can lose</span>
                                 <details>
@@ -1172,9 +1202,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Loving and Longing" data-title="Thoughts on a Cool Night" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Thoughts on a Cool Night</span> <span lang="ja">涼夜有懐</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 涼夜有懐 | <span class="name">Thoughts on a Cool Night</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi (Tang)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            涼夜有懐 | <span class="name">Thoughts on a Cool Night</span><br>
+                            白居易 | <span class="who">Bai Juyi (Tang)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">清風吹枕席<br>白露湿衣裳<br>好是相親夜<br>漏遅天気涼</span><br><br>
                                 <span class="en">The bed and pillow pleasant drafts caress<br>While shining dewdrops moisten blouse and dress<br>A perfect night our company to share<br>For slow the flow of time, and cool the air</span>
                                 <details>
@@ -1186,9 +1216,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Loving and Longing" data-title="To Her" data-poet="Zhang Mi" data-poet-zh="張泌" data-life="Late Tang - Wudai, ca. 890? - 940?">
                             <button type="button"><span>To Her</span> <span lang="ja">寄人</span> <span>Zhang Mi</span> <span>Late Tang - Wudai</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 寄人 | <span class="name">To Her</span><br>
-                            👤 張泌 | <span class="who">Zhang Mi (Late Tang - Wudai, ca. 890? - 940?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            寄人 | <span class="name">To Her</span><br>
+                            張泌 | <span class="who">Zhang Mi (Late Tang - Wudai, ca. 890? - 940?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">別夢依依到謝家，<br>小廊迴合曲闌斜。<br>多情只有春庭月，<br>猶爲離人照落花。</span><br><br>
                                 <span class="en">In dreams, I'm back with her, beloved lover lost, once more<br>The curving balustrade, the little winding corridor<br>The garden vernal moon alone compassionate enough<br>To fallen blooms illume for one though banished from her door</span>
                                 <details>
@@ -1200,9 +1230,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Loving and Longing" data-title="Chang E" data-poet="Li Shangyin" data-poet-zh="李商隐" data-life="Tang, 812 - 858">
                             <button type="button"><span>Chang E</span> <span lang="ja">嫦娥</span> <span>Li Shangyin</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 嫦娥 | <span class="name">Chang E</span><br>
-                            👤 李商隐 | <span class="who">Li Shangyin (Tang, 812 - 858)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            嫦娥 | <span class="name">Chang E</span><br>
+                            李商隐 | <span class="who">Li Shangyin (Tang, 812 - 858)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">雲母屏風燭影深<br>長河漸落暁星沈<br>嫦娥応悔偷霊薬<br>碧海青天夜夜心</span><br><br>
                                 <span class="en">Upon the mica screen there darkly flickers candle light<br>While slowly falls the Milky Way, the morning star has set<br>Purloining immortality the goddess must regret<br>Her heart alone in heaven's ocean every single night</span>
                                 <details>
@@ -1214,9 +1244,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Loving and Longing" data-title="Moonlit Night" data-poet="Du Fu" data-poet-zh="杜甫" data-life="Tang">
                             <button type="button"><span>Moonlit Night</span> <span lang="ja">月夜</span> <span>Du Fu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 月夜 | <span class="name">Moonlit Night</span><br>
-                            👤 杜甫 | <span class="who">Du Fu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            月夜 | <span class="name">Moonlit Night</span><br>
+                            杜甫 | <span class="who">Du Fu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">今夜鄜州月<br>閨中只独看<br>遥憐小児女<br>未解憶長安<br>香霧雲鬟湿<br>清輝玉臂寒<br>何時倚虚幌<br>双照涙痕乾</span><br><br>
                                 <span class="en">The moon the same above the province Fu<br>In bed alone you lie and it behold<br>From here I think the children pitiful<br>Not knowing why you worry, unconsoled<br>In scented mists, your cloud of tresses moist<br>In silv’ry light, your arms like marble cold<br>O when the hour beside the curtain sheer<br>We both illumed, and dry where tears had rolled?</span>
                                 <details>
@@ -1228,9 +1258,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Loving and Longing" data-title="Thinking of Xiangling on the Night of the Winter Solstice" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Thinking of Xiangling on the Night of the Winter Solstice</span> <span lang="ja">冬至夜懐湘霊</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 冬至夜懐湘霊 | <span class="name">Thinking of Xiangling on the Night of the Winter Solstice</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi (Tang, 772-846)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            冬至夜懐湘霊 | <span class="name">Thinking of Xiangling on the Night of the Winter Solstice</span><br>
+                            白居易 | <span class="who">Bai Juyi (Tang, 772-846)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">艶質無由見<br>寒衾不可親<br>何堪最長夜<br>倶作独眠人</span><br><br>
                                 <span class="en">No way to have your loveliness in sight<br>The bedding chill no comfort gives my heart<br>Oh how can I endure the longest night<br>When both of us are sleeping lone, apart?</span>
                             </div>
@@ -1241,9 +1271,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Monks" data-title="A Poem" data-poet="Han Shan" data-poet-zh="寒山" data-life="Tang, 680? - 793?">
                             <button type="button"><span>A Poem</span> <span lang="ja">詩一首</span> <span>Han Shan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 詩一首 | <span class="name">A Poem</span><br>
-                            👤 寒山 | <span class="who">Han Shan (Tang, 680? - 793?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            詩一首 | <span class="name">A Poem</span><br>
+                            寒山 | <span class="who">Han Shan (Tang, 680? - 793?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">粤自居寒山<br>曾經幾萬載<br>任運遯林泉<br>棲遅觀自在<br>巖中人不到<br>白雲常愛逮<br>細草作臥褥<br>青天爲被蓋<br>快活枕石頭<br>天地任変改</span><br><br>
                                 <span class="en">Since in these mountains cold I chose to dwell<br>How many thousand years have passed outside?<br>Entrusting all to fate, in forests fled<br>Live as I please, unlimited, untied<br>Within this wilderness there come no guests<br>Save clouds of white that o'er the ridges ride<br>The green and grassy ground my mattress make<br>The deep blue skies a counterpane provide<br>With head to pillow-stone I sleep just fine<br>Let heav'n and earth unfold as they decide!</span>
                                 <details>
@@ -1256,9 +1286,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Monks" data-title="Untitled" data-poet="Wang Fanzhi" data-poet-zh="王梵志" data-life="Sui - Tang, 590? - 660?">
                             <button type="button"><span>Untitled</span> <span lang="ja">無題</span> <span>Wang Fanzhi</span> <span>Sui - Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 無題 | <span class="name">Untitled</span><br>
-                            👤 王梵志 | <span class="who">Wang Fanzhi (Sui - Tang, 590? - 660?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            無題 | <span class="name">Untitled</span><br>
+                            王梵志 | <span class="who">Wang Fanzhi (Sui - Tang, 590? - 660?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">我昔未生時<br>冥冥無所知<br>天公強生我<br>生我復何爲<br>無衣使我寒<br>無食使我饑<br>還你天公我<br>還我未生時</span><br><br>
                                 <span class="en">Before my birth, a long long time ago<br>Then all was naught, and naught was there to know<br>'Til I was born, by whimsical behest<br>Of heaven, which neglected all the rest<br>No clothes it sends, though cold the weather makes<br>Nor food provides to banish hunger's aches<br>Myself to heaven gladly I'd restore<br>If thus I'd gain my unborn self once more!</span>
                                 <details>
@@ -1270,9 +1300,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Monks" data-title="Hermit Song - 9" data-poet="Qing Gong" data-poet-zh="僧清珙" data-life="Yuan, 1272 - 1352">
                             <button type="button"><span>Hermit Song - 9</span> <span lang="ja">山居吟 - 九</span> <span>Qing Gong</span> <span>Yuan</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 山居吟 - 九 | <span class="name">Hermit Song - 9</span><br>
-                            👤 僧清珙 | <span class="who">Qing Gong (Yuan, 1272 - 1352)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            山居吟 - 九 | <span class="name">Hermit Song - 9</span><br>
+                            僧清珙 | <span class="who">Qing Gong (Yuan, 1272 - 1352)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">半窓斜日冷生光<br>破衲蒙頭座竹牀<br>枯葉満炉焼焔火<br>不知屋上有新霜</span><br><br>
                                 <span class="en">Its light oblique and cold as sinks the sun in window low<br>On bed bamboo I sit, in tattered robes from head to toe<br>The fireplace full of withered leaves ablaze with scarlet flame<br>The roof another frost-coat dons, unknown to me below</span>
                                 <details>
@@ -1284,9 +1314,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Monks" data-title="Untitled" data-poet="Wang Fanzhi" data-poet-zh="王梵志" data-life="Sui - Tang, 590? - 660?">
                             <button type="button"><span>Untitled</span> <span lang="ja">無題</span> <span>Wang Fanzhi</span> <span>Sui - Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 無題 | <span class="name">Untitled</span><br>
-                            👤 王梵志 | <span class="who">Wang Fanzhi (Sui - Tang, 590? - 660?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            無題 | <span class="name">Untitled</span><br>
+                            王梵志 | <span class="who">Wang Fanzhi (Sui - Tang, 590? - 660?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">我見那漢死<br>肚裏熱如火<br>不是惜那漢<br>恐畏還到我</span><br><br>
                                 <span class="en">I watched that fellow die before my eyes<br>My belly seemed as if ablaze to burn<br>'Twas not because I mourned the man's demise<br>Instead, the fear that closer came my turn</span>
                                 <details>
@@ -1298,9 +1328,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Monks" data-title="Poem Embroidered on Gift Robes for Tang Monks" data-poet="Nagayao" data-poet-zh="長屋王" data-life="Nara period, 684 - 729">
                             <button type="button"><span>Poem Embroidered on Gift Robes for Tang Monks</span> <span lang="ja">繍袈裟衣縁</span> <span>Nagayao</span> <span>Nara</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 繍袈裟衣縁 | <span class="name">Poem Embroidered on Gift Robes for Tang Monks</span><br>
-                            👤 長屋王 | <span class="who">Nagayao (Nara period, 684 - 729)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            繍袈裟衣縁 | <span class="name">Poem Embroidered on Gift Robes for Tang Monks</span><br>
+                            長屋王 | <span class="who">Nagayao (Nara period, 684 - 729)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">山川異域<br>風月同天<br>寄諸仏子<br>共結来縁</span><br><br>
                                 <span class="en">Although the hills and rivers lie apart<br>The wind and moon in skies above, the same<br>A gift for you who chant the Buddha's name<br>To symbolize our binding ties of heart</span>
                                 <details>
@@ -1312,9 +1342,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Monks" data-title="The Bamboo Grove" data-poet="Zeng Ji" data-poet-zh="曽機" data-life="Southern Song, 1084 - 1166">
                             <button type="button"><span>The Bamboo Grove</span> <span lang="ja">竹塢</span> <span>Zeng Ji</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 竹塢 | <span class="name">The Bamboo Grove</span><br>
-                            👤 曽機 | <span class="who">Zeng Ji (Southern Song, 1084 - 1166)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            竹塢 | <span class="name">The Bamboo Grove</span><br>
+                            曽機 | <span class="who">Zeng Ji (Southern Song, 1084 - 1166)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">烟雨百余年<br>茅茨数間屋<br>中有在家僧<br>蕭然如此竹</span><br><br>
                                 <span class="en">A hundred years or more in rain-mist spent<br>A cottage small, its roof of reed-stalk thatched<br>The occupant a man of monkish bent<br>Like these bamboo that silent stand, detached</span>
                                 <details>
@@ -1329,9 +1359,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Withdrawing" data-title="Impromptu Poem on Late Summer Heat in the Hills" data-poet="Li Shanfu" data-poet-zh="李山甫" data-life="Tang, active in the mid 9th century">
                             <button type="button"><span>Impromptu Poem on Late Summer Heat in the Hills</span> <span lang="ja">山下残夏偶作</span> <span>Li Shanfu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 山下残夏偶作 | <span class="name">Impromptu Poem on Late Summer Heat in the Hills</span><br>
-                            👤 李山甫 | <span class="who">Li Shanfu (Tang, active in the mid 9th century)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            山下残夏偶作 | <span class="name">Impromptu Poem on Late Summer Heat in the Hills</span><br>
+                            李山甫 | <span class="who">Li Shanfu (Tang, active in the mid 9th century)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">等閒三伏後<br>独臥此高丘<br>殘暑炎於火<br>林風爽帶秋<br>声名何要出<br>吟詠亦堪休<br>自許紅塵外<br>雲溪好漱流</span><br><br>
                                 <span class="en">I live in ease once past the dog-star days<br>These wooded heights alone inhabiting<br>Though ling'ring heat be hotter than a blaze<br>The forest winds a breath autumnal bring<br>What need to leave and seek for fame inane?<br>To ever odes and verse compose and sing?<br>Apart I stand from all the dirt mundane<br>Content my mouth to cleanse at mountain spring</span>
                                 <details>
@@ -1343,9 +1373,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Withdrawing" data-title="Mount Zhongnan" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>Mount Zhongnan</span> <span lang="ja">終南山</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 終南山 | <span class="name">Mount Zhongnan</span><br>
-                            👤 王維 | <span class="who">Wang Wei</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            終南山 | <span class="name">Mount Zhongnan</span><br>
+                            王維 | <span class="who">Wang Wei</span><br>
+                            <br>
                                 <span class="zh" lang="ja">太乙近天都<br>連山到海隅<br>白雲廻望合<br>青靄入看無<br>分野中峯變<br>陰晴衆壑殊<br>欲投人處宿<br>隔水問樵夫</span><br><br>
                                 <span class="en">To heaven's capital, the mountain near<br>Its range extending to the sea frontier<br>The path behind by clouds of white obscured<br>Once entered, mists of blue just disappear<br>The central peak, a change of star domain<br>By turns, the valleys overcast and clear<br>I wonder where to find a hut to stay<br>And ask a woodsman 'cross the stream, to hear</span>
                                 <details>
@@ -1357,9 +1387,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Withdrawing" data-title="A Farewell to Wang Wei" data-poet="Meng Haoran" data-poet-zh="孟浩然" data-life="Tang, 689 - 740">
                             <button type="button"><span>A Farewell to Wang Wei</span> <span lang="ja">留別王維</span> <span>Meng Haoran</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 留別王維 | <span class="name">A Farewell to Wang Wei</span><br>
-                            👤 孟浩然 | <span class="who">Meng Haoran (Tang, 689 - 740)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            留別王維 | <span class="name">A Farewell to Wang Wei</span><br>
+                            孟浩然 | <span class="who">Meng Haoran (Tang, 689 - 740)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">寂寂竟何待<br>朝朝空自帰<br>欲尋芳草去<br>惜与故人違<br>当路誰相仮<br>知音世所稀<br>祇応守寂寞<br>還掩故園扉</span><br><br>
                                 <span class="en">Forlorn I feel, and what is to await?<br>Come back from days that hollow resonate<br>I wish to leave, the scent of meadows seek<br>Though sad it is from you to separate<br>The pow'rs that be no aid for me proffer<br>And few the fellows truly intimate<br>Assuredly my solitude to guard<br>Return, and fastened keep the rustic gate</span>
                                 <details>
@@ -1371,9 +1401,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Withdrawing" data-title="Wang River Return" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>Wang River Return</span> <span lang="ja">帰輞川作</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 帰輞川作 | <span class="name">Wang River Return</span><br>
-                            👤 王維 | <span class="who">Wang Wei</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            帰輞川作 | <span class="name">Wang River Return</span><br>
+                            王維 | <span class="who">Wang Wei</span><br>
+                            <br>
                                 <span class="zh" lang="ja">谷口疎鐘動<br>漁樵稍欲稀<br>悠然遠山暮<br>独向白雲帰<br>菱蔓弱難定<br>楊花軽易飛<br>東皐春草色<br>惆悵掩柴扉</span><br><br>
                                 <span class="en">At valley's mouth I hear a distant bell<br>And fewer those who log or fish the flows<br>As slowly evening colors far-off hills<br>Alone return where clouds of white repose<br>The water weed has frail and wobbly stalks<br>A light and flighty fuzz the willow grows<br>The eastern fields a brilliant vernal green<br>Despondently the brushwood door I close</span>
                                 <details>
@@ -1385,9 +1415,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Withdrawing" data-title="Dialogue in the Mountains" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>Dialogue in the Mountains</span> <span lang="ja">山中問答</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 山中問答 | <span class="name">Dialogue in the Mountains</span><br>
-                            👤 李白 | <span class="who">Li Bai (Tang, 701 - 762)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            山中問答 | <span class="name">Dialogue in the Mountains</span><br>
+                            李白 | <span class="who">Li Bai (Tang, 701 - 762)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">問余何意棲碧山<br>笑而不答心自閑<br>桃花流水杳然去<br>別有天地非人間</span><br><br>
                                 <span class="en">They ask me why my dwelling lies within the mountains blue<br>I smile but no reply provide, my heart devoid of care<br>The flowing waters peach-tree petals bear to who knows where<br>Another heav'n and earth are there, without mankind's purview</span>
                                 <details>
@@ -1402,9 +1432,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Sensing / Seeing" data-title="The Deer Enclosure" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>The Deer Enclosure</span> <span lang="ja">鹿柴</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 鹿柴 | <span class="name">The Deer Enclosure</span><br>
-                            👤 王維 | <span class="who">Wang Wei (Tang, 699 - 759)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            鹿柴 | <span class="name">The Deer Enclosure</span><br>
+                            王維 | <span class="who">Wang Wei (Tang, 699 - 759)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">空山不見人<br>但聞人語響<br>返景入深林<br>復照青苔上</span><br><br>
                                 <span class="en">Deserted hilltop, not a soul in sight<br>But hark, of mortal speech some echoes sound<br>The forest deep, transfixed by sunset light<br>Reflecting on the green, green mossy ground</span>
                                 <details>
@@ -1416,9 +1446,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Sensing / Seeing" data-title="Night Mooring on Jiande River" data-poet="Meng Haoran" data-poet-zh="孟浩然" data-life="Tang, 689 - 740">
                             <button type="button"><span>Night Mooring on Jiande River</span> <span lang="ja">宿建徳江</span> <span>Meng Haoran</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 宿建徳江 | <span class="name">Night Mooring on Jiande River</span><br>
-                            👤 猛浩然 | <span class="who">Meng Haoran</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            宿建徳江 | <span class="name">Night Mooring on Jiande River</span><br>
+                            猛浩然 | <span class="who">Meng Haoran</span><br>
+                            <br>
                                 <span class="zh" lang="ja">移船泊煙渚<br>日暮客愁新<br>野曠天低樹<br>江清月近人</span><br><br>
                                 <span class="en">I moor the boat along the misted strand<br>With evening falls the gloom my heart to seize<br>The land looks vast, the sky below the trees<br>The waters clear, the moon so close at hand</span>
                                 <details>
@@ -1430,9 +1460,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Sensing / Seeing" data-title="On Mount Zhong" data-poet="Wang Anshi" data-poet-zh="王安石" data-life="Northern Song, 1021 - 1086">
                             <button type="button"><span>On Mount Zhong</span> <span lang="ja">鍾山即事</span> <span>Wang Anshi</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 鍾山即事 | <span class="name">On Mount Zhong</span><br>
-                            👤 王安石 | <span class="who">Wang Anshi (Northern Song, 1021 - 1086)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            鍾山即事 | <span class="name">On Mount Zhong</span><br>
+                            王安石 | <span class="who">Wang Anshi (Northern Song, 1021 - 1086)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">澗水無聲繞竹流<br>竹西花草弄春柔<br>茅檐相対座終日<br>一鳥不鳴山更幽</span><br><br>
                                 <span class="en">Without a sound, the creek around the grove of bamboo flows<br>While to its west, in soft spring sun, the weeds and flowers pose<br>Beneath the straw-thatched eave I sit for all the live-long day<br>Without a single singing bird, the forest deeper grows</span>
                                 <details>
@@ -1444,9 +1474,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Sensing / Seeing" data-title="Birds Crying in the Ravine" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>Birds Crying in the Ravine</span> <span lang="ja">鳥鳴澗</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 鳥鳴澗 | <span class="name">Birds Crying in the Ravine</span><br>
-                            👤 王維 | <span class="who">Wang Wei (Tang, 699 - 759)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            鳥鳴澗 | <span class="name">Birds Crying in the Ravine</span><br>
+                            王維 | <span class="who">Wang Wei (Tang, 699 - 759)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">人閑桂花落<br>夜静春山空<br>月出驚山鳥<br>時鳴春澗水</span><br><br>
                                 <span class="en">The soul is still, the olive flowers fall<br>The hush of night holds springtime hills in thrall<br>Out comes the moon, which startles nesting birds<br>From time to time, within the vale they call</span>
                                 <details>
@@ -1458,9 +1488,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Sensing / Seeing" data-title="Seeking Coolness on a Summer Night" data-poet="Yang Wanli" data-poet-zh="楊万里" data-life="Southern Song, 1127 - 1206">
                             <button type="button"><span>Seeking Coolness on a Summer Night</span> <span lang="ja">夏夜追涼</span> <span>Yang Wanli</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 夏夜追涼 | <span class="name">Seeking Coolness on a Summer Night</span><br>
-                            👤 楊万里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            夏夜追涼 | <span class="name">Seeking Coolness on a Summer Night</span><br>
+                            楊万里 | <span class="who">Yang Wanli (Southern Song, 1127 - 1206)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">夜熱依然午熱同<br>開門小立月明中<br>竹深樹密虫鳴処<br>時有微涼不是風</span><br><br>
                                 <span class="en">'Tis night, and yet the heat as hot as at the height of noon<br>I step outside and stand a while within the light of moon<br>The deep bamboo, the forest dense, the insects chirping there<br>Then suddenly a chill although no breezes blow the air</span>
                                 <details>
@@ -1472,9 +1502,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Sensing / Seeing" data-title="Taking the Cool" data-poet="Qin Guan" data-poet-zh="秦観" data-life="Northern Song, 1049 - 1100">
                             <button type="button"><span>Taking the Cool</span> <span lang="ja">納涼</span> <span>Qin Guan</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 納涼 | <span class="name">Taking the Cool</span><br>
-                            👤 秦観 | <span class="who">Qin Guan (Northern Song, 1049 - 1100)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            納涼 | <span class="name">Taking the Cool</span><br>
+                            秦観 | <span class="who">Qin Guan (Northern Song, 1049 - 1100)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">携杖来追柳外涼<br>画橋南畔倚胡床<br>月明船笛参差起<br>風定池蓮自在香</span><br><br>
                                 <span class="en">My staff in hand, I seek the cool beyond the willow trees<br>By painted bridge on southern bank, I sit and take my ease<br>In moonlight, notes from flutes on boats sporadically heard<br>The air suffused with lotus scent in absence of a breeze</span>
                                 <details>
@@ -1486,9 +1516,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Sensing / Seeing" data-title="Viewing the Moon on the 15th Night" data-poet="Wang Jian" data-poet-zh="王建" data-life="Tang, 766 - 831?">
                             <button type="button"><span>Viewing the Moon on the 15th Night</span> <span lang="ja">十五夜望月</span> <span>Wang Jian</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 十五夜望月 | <span class="name">Viewing the Moon on the 15th Night</span><br>
-                            👤 王建 | <span class="who">Wang Jian (Tang, 766 - 831?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            十五夜望月 | <span class="name">Viewing the Moon on the 15th Night</span><br>
+                            王建 | <span class="who">Wang Jian (Tang, 766 - 831?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">中庭地白樹棲鴉<br>冷露無声湿桂花<br>今夜月明人尽望<br>不知秋思在誰家</span><br><br>
                                 <span class="en">The courtyard ground is bathed in white, in tree boughs, nested crows<br>The chilly dewdrops noiselessly osmanthus blossoms wet<br>Tonight, the eyes of all upon the harvest moon are set<br>But whose the heart it fills with melancholy, no one knows</span>
                                 <details>
@@ -1500,9 +1530,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Sensing / Seeing" data-title="River Xi, Chu Province" data-poet="Wei Yingwu" data-poet-zh="韋応物" data-life="Tang, 737 - 791">
                             <button type="button"><span>River Xi, Chu Province</span> <span lang="ja">滁州西澗</span> <span>Wei Yingwu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 滁州西澗 | <span class="name">River Xi, Chu Province</span><br>
-                            👤 韋応物 | <span class="who">Wei Yingwu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            滁州西澗 | <span class="name">River Xi, Chu Province</span><br>
+                            韋応物 | <span class="who">Wei Yingwu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">独憐幽草澗辺生<br>上有黄鸝深樹鳴<br>春潮帯雨晩来急<br>野渡無人舟自横</span><br><br>
                                 <span class="en">Alone, admir’ng floras lush that grow the river near<br>From somewhere in the trees above, an oriole's refrain<br>When evening comes, the current quicker, swelled by springtime rain<br>Deserted ferry dock, an empty boat beside the pier</span>
                                 <details>
@@ -1514,9 +1544,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Sensing / Seeing" data-title="By the Pond" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>By the Pond</span> <span lang="ja">池上</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 池上 | <span class="name">By the Pond</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi (Tang, 772 - 846)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            池上 | <span class="name">By the Pond</span><br>
+                            白居易 | <span class="who">Bai Juyi (Tang, 772 - 846)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">嫋嫋涼風動<br>凄凄寒露零<br>蘭衰花始白<br>荷破葉猶青<br>独立棲沙鶴<br>双飛照水蛍<br>若為寥落境<br>仍値酒初醒</span><br><br>
                                 <span class="en">The chilly breezes whisper as they move<br>With coldness, through and through, the dewdrops fill<br>The orchid waxes white when withering<br>Though petals rot, the lotus green-leafed still<br>A single heron pauses on the bank<br>A pair of fireflies o'er the waters wink<br>And what about this wretched circumstance<br>Upon emerging from the glow of drink?</span>
                                 <details>
@@ -1528,9 +1558,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Sensing / Seeing" data-title="To a Small Plum Tree in a Hill Garden" data-poet="Lin Bu" data-poet-zh="林逋" data-life="967 - 1028, Northern Song">
                             <button type="button"><span>To a Small Plum Tree in a Hill Garden</span> <span lang="ja">山園小梅</span> <span>Lin Bu</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 山園小梅 | <span class="name">To a Small Plum Tree in a Hill Garden</span><br>
-                            👤 林逋 | <span class="who">Lin Bu (967 - 1028, Northern Song)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            山園小梅 | <span class="name">To a Small Plum Tree in a Hill Garden</span><br>
+                            林逋 | <span class="who">Lin Bu (967 - 1028, Northern Song)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">衆芳搖落獨暄妍<br>占盡風情向小園<br>疎影橫斜水淸淺<br>暗香浮動月黄昏<br>霜禽欲下先偸眼<br>粉蝶如知合斷魂<br>幸有微吟可相狎<br>不須檀板共金尊</span><br><br>
                                 <span class="en">When other flow'rs have dried and dropped it blooms, alluring, lone<br>And all for it alone, the little garden's atmosphere<br>Its leafless shadow-branches fall on limpid stream oblique<br>Unseen, its fragrance, floating, spreads beneath the twilight moon<br>The freezing birds, descending, turn its way to take a peek<br>And if of it they knew the springtime butterflies would swoon<br>But luckily some quiet odes myself to it endear<br>No need for drink and music of a loud, flamboyant tone</span>
                                 <details>
@@ -1542,9 +1572,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Sensing / Seeing" data-title="Song on a Clear Night" data-poet="Shao Yong" data-poet-zh="邵雍" data-life="Northern Song, 1011 - 1077">
                             <button type="button"><span>Song on a Clear Night</span> <span lang="ja">清夜吟</span> <span>Shao Yong</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 清夜吟 | <span class="name">Song on a Clear Night</span><br>
-                            👤 邵雍 | <span class="who">Shao Yong (Northern Song, 1011 - 1077)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            清夜吟 | <span class="name">Song on a Clear Night</span><br>
+                            邵雍 | <span class="who">Shao Yong (Northern Song, 1011 - 1077)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">月到天心処<br>風来水面時<br>一般清意味<br>料得少人知</span><br><br>
                                 <span class="en">The moon at heaven's center takes its place<br>The winds arise and o'er the waters blow<br>A cleansing air, the whole surrounding space<br>I realize that few are those who know</span>
                                 <details>
@@ -1556,9 +1586,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Sensing / Seeing" data-title="Resting on a Summer Day" data-poet="Xu Ji" data-poet-zh="徐璣" data-life="Southern Song, 1162 - 1214">
                             <button type="button"><span>Resting on a Summer Day</span> <span lang="ja">夏日閑坐</span> <span>Xu Ji</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 夏日閑坐 | <span class="name">Resting on a Summer Day</span><br>
-                            👤 徐璣 | <span class="who">Xu Ji (Southern Song, 1162 - 1214)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            夏日閑坐 | <span class="name">Resting on a Summer Day</span><br>
+                            徐璣 | <span class="who">Xu Ji (Southern Song, 1162 - 1214)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">無数山蝉噪夕陽<br>高峰影裏坐陰涼<br>石辺偶看清泉滴<br>風過微聞松葉香</span><br><br>
                                 <span class="en">Cicadas countless drone, the sun descending by degrees<br>In cooling shade of lofty peaks I sit and take my ease<br>Beside a stone by chance I spot a dripping limpid spring<br>And catch a subtle scent of pine within the passing breeze</span>
                                 <details>
@@ -1570,9 +1600,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Sensing / Seeing" data-title="Listening to the Rain at an Inn, 22nd Year of the Shaoxing Era" data-poet="Zhu Xi" data-poet-zh="朱熹" data-life="Southern Song, 1130 - 1200">
                             <button type="button"><span>Listening to the Rain at an Inn, 22nd Year of the Shaoxing Era</span> <span lang="ja">客舎聴雨 壬申</span> <span>Zhu Xi</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 客舎聴雨 壬申 | <span class="name">Listening to the Rain at an Inn, 22nd Year of the Shaoxing Era</span><br>
-                            👤 朱熹 | <span class="who">Zhu Xi (Southern Song, 1130 - 1200)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            客舎聴雨 壬申 | <span class="name">Listening to the Rain at an Inn, 22nd Year of the Shaoxing Era</span><br>
+                            朱熹 | <span class="who">Zhu Xi (Southern Song, 1130 - 1200)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">沈沈蒼山郭<br>暮景含余清<br>春靄起林際<br>満空寒雨生<br>投装即虚館<br>簷響通夕鳴<br>遥想山斎夜<br>蕭蕭木葉声</span><br><br>
                                 <span class="en">A town, the twilight turning mountains blue<br>The view, from dusk a purity receives<br>The mists of spring arise in deepest wood<br>Imbue the sky, which chilling rain conceives<br>Undo my bundle at the empty inn<br>Until the dawn, a patter on the eaves<br>Recall a night at forested retreat<br>The waving branches, sound of rustling leaves</span>
                                 <details>
@@ -1584,9 +1614,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Sensing / Seeing" data-title="Village Night" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Village Night</span> <span lang="ja">村夜</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 村夜 | <span class="name">Village Night</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi (Tang, 772-846)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            村夜 | <span class="name">Village Night</span><br>
+                            白居易 | <span class="who">Bai Juyi (Tang, 772-846)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">霜草蒼蒼虫切切<br>村南村北行人絶<br>独出前門望野田<br>明月蕎麦花如雪</span><br><br>
                                 <span class="en">A coat of frost on grasses green and insects making sounds<br>From village south to village north no trav’lers come or go<br>Outside the gate alone I walk to view the farmers’ fields<br>In moonlight, buckwheat blossoms looking like a fall of snow</span>
                             </div>
@@ -1597,9 +1627,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Lamenting" data-title="Spring View" data-poet="Du Fu" data-poet-zh="杜甫" data-life="Tang">
                             <button type="button"><span>Spring View</span> <span lang="ja">春望</span> <span>Du Fu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春望 | <span class="name">Spring View</span><br>
-                            👤 杜甫 | <span class="who">Du Fu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春望 | <span class="name">Spring View</span><br>
+                            杜甫 | <span class="who">Du Fu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">國破山河在<br>城春草木深<br>感時花濺涙<br>恨別鳥驚心<br>烽火連三月<br>家書抵萬金<br>白頭掻更短<br>渾欲不勝簪</span><br><br>
                                 <span class="en">The kingdom's lost, but hills and streams remain<br>The signs of spring, all over wood and plain<br>But sad the times! With tears the flowers wet<br>So miss my friends, e'en singing birds upset<br>The signal fires are fully three months old<br>A word from home is worth a pot of gold<br>My graying locks by worry made so thin<br>They hardly can a hairpin hold within</span>
                                 <details>
@@ -1611,9 +1641,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Lamenting" data-title="Looking at White Hair in the Mirror" data-poet="Zhang Jiuling" data-poet-zh="張九齢" data-life="Tang, 673 - 740">
                             <button type="button"><span>Looking at White Hair in the Mirror</span> <span lang="ja">照鏡見白髪</span> <span>Zhang Jiuling</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 照鏡見白髪 | <span class="name">Looking at White Hair in the Mirror</span><br>
-                            👤 張九齢 | <span class="who">Zhang Jiuling (673 - 740)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            照鏡見白髪 | <span class="name">Looking at White Hair in the Mirror</span><br>
+                            張九齢 | <span class="who">Zhang Jiuling (673 - 740)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">宿昔青雲志<br>蹉跎白髪年<br>誰知明鏡裏<br>形影自相憐</span><br><br>
                                 <span class="en">My youthful dreams as big as skies are blue<br>All come to naught, and now my locks are white<br>O who'd have thought the mirror I would view<br>And share my sorrows with my sorry sight?</span>
                                 <details>
@@ -1625,9 +1655,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Lamenting" data-title="First Snow" data-poet="Dai Shulun" data-poet-zh="戴叔倫" data-life="Tang, 732 - 789">
                             <button type="button"><span>First Snow</span> <span lang="ja">小雪</span> <span>Dai Shulun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 小雪 | <span class="name">First Snow</span><br>
-                            👤 戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            小雪 | <span class="name">First Snow</span><br>
+                            戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">花雪随風不厭看<br>更多還肯失林巒<br>愁人正在書窓下<br>一片飛来一片寒</span><br><br>
                                 <span class="en">I never tire of watching wind-swept flurries falling down<br>Oh, let them drape the hills and valleys in their icy gown<br>A man in sorrow standing by the window in the den<br>And ev’ry flake come flying makes it that much colder then</span>
                                 <details>
@@ -1639,9 +1669,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="winter" data-theme="Lamenting" data-title="New Year&#x27;s Eve, Shitou Station" data-poet="Dai Shulun" data-poet-zh="戴叔倫" data-life="Tang, 732 - 789">
                             <button type="button"><span>New Year's Eve, Shitou Station</span> <span lang="ja">除夜宿石頭駅</span> <span>Dai Shulun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 除夜宿石頭駅 | <span class="name">New Year's Eve, Shitou Station</span><br>
-                            👤 戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            除夜宿石頭駅 | <span class="name">New Year's Eve, Shitou Station</span><br>
+                            戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">旅館誰相問<br>寒灯独可親<br>一年将尽夜<br>万里未帰人<br>寥落悲前事<br>支離笑此身<br>愁顔與衰鬢<br>明日又逢春</span><br><br>
                                 <span class="en">A traveller's inn, where none converse or care<br>My company, the lamp in chilly air<br>A single day whose night concludes the year<br>A thousand leagues removed from close and dear<br>I'm down and out, and saddened by the past<br>Distracted laugh - to come to this at last!<br>So low I've sunk, and matters past lament<br>Distraught, can only laugh at where I went<br>A long-faced look and locks a shade of gray<br>Tomorrow brings another spring this way</span>
                                 <details>
@@ -1653,9 +1683,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Lamenting" data-title="Zhaojun&#x27;s Lament" data-poet="Dongfang Qiu" data-poet-zh="東方虬" data-life="Tang, 650? - 710?">
                             <button type="button"><span>Zhaojun's Lament</span> <span lang="ja">昭君怨</span> <span>Dongfang Qiu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 昭君怨 | <span class="name">Zhaojun's Lament</span><br>
-                            👤 東方虬 | <span class="who">Dongfang Qiu (Tang, 650? - 710?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            昭君怨 | <span class="name">Zhaojun's Lament</span><br>
+                            東方虬 | <span class="who">Dongfang Qiu (Tang, 650? - 710?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">胡地無花草<br>春来不似春<br>自然衣帯緩<br>非是為腰身</span><br><br>
                                 <span class="en">The Hun domain, devoid of flow'ring green<br>There comes a spring, but not a springlike scene<br>My sashes seem to loosen by themselves<br>It's not because on slenderness I'm keen</span>
                                 <details>
@@ -1667,9 +1697,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Lamenting" data-title="Written on the Wall of the Station at Lingsha in Jiangling" data-poet="Sikong Shu" data-poet-zh="司空曙" data-life="Tang, ca. 720 - 790">
                             <button type="button"><span>Written on the Wall of the Station at Lingsha in Jiangling</span> <span lang="ja">題江陵臨沙駅楼</span> <span>Sikong Shu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 題江陵臨沙駅楼 | <span class="name">Written on the Wall of the Station at Lingsha in Jiangling</span><br>
-                            👤 司空曙 | <span class="who">Sikong Shu (Tang, ca. 720 - 790)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            題江陵臨沙駅楼 | <span class="name">Written on the Wall of the Station at Lingsha in Jiangling</span><br>
+                            司空曙 | <span class="who">Sikong Shu (Tang, ca. 720 - 790)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">江天清更愁<br>風柳入江樓<br>雁惜楚山晩，<br>蟬知秦樹秋<br>淒涼多獨醉<br>零落半同游<br>豈複平生意<br>蒼然蘭杜洲</span><br><br>
                                 <span class="en">The Yangtse drear'er 'neath a clearer sky<br>The willow-winds infiltrate inns nearby<br>The mountains south tell geese the time is late<br>The hazel trees, cicadas fall is nigh<br>In misery I drink alone a lot<br>With half my closest friends the first to die<br>So how could I an even keel regain?<br>Some fragrant islets yonder dimly lie</span>
                                 <details>
@@ -1681,9 +1711,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Lamenting" data-title="Reaching Spirit Gate After Being Exiled to Ya" data-poet="Yang Yan" data-poet-zh="楊炎" data-life="Tang, 727 - 781">
                             <button type="button"><span>Reaching Spirit Gate After Being Exiled to Ya</span> <span lang="ja">流崖州至鬼門関作</span> <span>Yang Yan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 流崖州至鬼門関作 | <span class="name">Reaching Spirit Gate After Being Exiled to Ya</span><br>
-                            👤 楊炎 | <span class="who">Yang Yan (Tang, 727 - 781)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            流崖州至鬼門関作 | <span class="name">Reaching Spirit Gate After Being Exiled to Ya</span><br>
+                            楊炎 | <span class="who">Yang Yan (Tang, 727 - 781)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">一去一万里<br>千知千不還<br>崖州何処在<br>生度鬼門関</span><br><br>
                                 <span class="en">A single slip, ten-thousand leagues I fall<br>And know full-well, with no chance of recall<br>Just where on earth is province Ya, that I<br>Must pass through Spirit Gate, though yet to die!</span>
                                 <details>
@@ -1695,9 +1725,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Lamenting" data-title="Ziye Song" data-poet="Li Yu" data-poet-zh="李煜" data-life="Southern Tang, 937 - 978">
                             <button type="button"><span>Ziye Song</span> <span lang="ja">子夜歌</span> <span>Li Yu</span> <span>Southern Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 子夜歌 | <span class="name">Ziye Song</span><br>
-                            👤 李煜 | <span class="who">Li Yu (Southern Tang, 937 - 978)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            子夜歌 | <span class="name">Ziye Song</span><br>
+                            李煜 | <span class="who">Li Yu (Southern Tang, 937 - 978)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">人生愁恨何能免<br>銷魂獨我情何限<br>故國夢重歸<br>覺來雙涙垂<br><br>高樓誰與上<br>長記秋晴望<br>往事已成空<br>還如一夢中</span><br><br>
                                 <span class="en">Oh how can human life be led from spite and sorrow free?<br>Dispirited, alone, my sentiments yet bounded be?<br>My former realm in dreams again appears<br>I wake to find my cheeks bestreaked with tears<br><br>With whom the lofty towers now to climb?<br>The autumn view remember for all time?<br>The past become already void and nil<br>Yet 'tis as if a dream I'm dreaming, still</span>
                                 <details>
@@ -1709,9 +1739,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Lamenting" data-title="For Yin Liang" data-poet="Dai Shulun" data-poet-zh="戴叔倫" data-life="Tang, 732 - 789">
                             <button type="button"><span>For Yin Liang</span> <span lang="ja">贈殷亮</span> <span>Dai Shulun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 贈殷亮 | <span class="name">For Yin Liang</span><br>
-                            👤 戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            贈殷亮 | <span class="name">For Yin Liang</span><br>
+                            戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">日日川辺見水流<br>傷春未復悲已秋<br>山中旧宅無人住<br>来往風塵共白頭</span><br><br>
                                 <span class="en">At riverside, I watch the water running ev'ry day<br>Though springtime doldrums linger, fall’s depression on the way<br>In mountains sit decrepit dwellings, uninhabited<br>The years of worldly dirt and tempest turn all heads a grey</span>
                                 <details>
@@ -1723,9 +1753,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Lamenting" data-title="The Water Clock" data-poet="Wen Tingyun" data-poet-zh="温庭筠" data-life="Tang, 812? - 870?">
                             <button type="button"><span>The Water Clock</span> <span lang="ja">更漏子</span> <span>Wen Tingyun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 更漏子 | <span class="name">The Water Clock</span><br>
-                            👤 温庭筠 | <span class="who">Wen Tingyun (Tang, 812? - 870?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            更漏子 | <span class="name">The Water Clock</span><br>
+                            温庭筠 | <span class="who">Wen Tingyun (Tang, 812? - 870?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">星斗稀<br>鍾鼓歇<br>簾外曉鶯殘月<br>蘭露重<br>柳風斜<br>滿庭堆落花<br><br>虛閣上<br>倚闌望<br>還似去年惆悵<br>春欲暮<br>思無窮<br>舊歡如夢中</span><br><br>
                                 <span class="en">The seven stars unseen<br>Of bell and drum no sound<br>The sunrise comes midst warbling, moon horizon-bound<br>The orchids droop with dew<br>The willows bend in breeze<br>The garden full of fallen blossom lees<br><br>Atop the empty tow'r<br>On railings lean and peer<br>And feel again the sorrow felt in yesteryear<br>The spring about to end<br>But endless feelings seem<br>The bygone happiness, like just a dream</span>
                                 <details>
@@ -1737,9 +1767,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Lamenting" data-title="A Poem of My Own" data-poet="Cao Xueqin" data-poet-zh="曹雪芹" data-life="Qing, 1715? - 1763">
                             <button type="button"><span>A Poem of My Own</span> <span lang="ja">自題一絶</span> <span>Cao Xueqin</span> <span>Qing</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 自題一絶 | <span class="name">A Poem of My Own</span><br>
-                            👤 曹雪芹 | <span class="who">Cao Xueqin (Qing, 1715? - 1763)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            自題一絶 | <span class="name">A Poem of My Own</span><br>
+                            曹雪芹 | <span class="who">Cao Xueqin (Qing, 1715? - 1763)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">満紙荒唐言<br>一把辛酸涙<br>都云作者痴<br>誰解其中味</span><br><br>
                                 <span class="en">The text replete with tales preposterous<br>A bucketful of bitter teardrops cried<br>And all the author call a perfect fool<br>Can no one understand the truth inside?</span>
                                 <details>
@@ -1754,9 +1784,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Reflecting / Looking Back" data-title="Farewell at River Yi" data-poet="Luo Binwang" data-poet-zh="駱賓王" data-life="Tang, 640? - 684">
                             <button type="button"><span>Farewell at River Yi</span> <span lang="ja">易水送別</span> <span>Luo Binwang</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 易水送別 | <span class="name">Farewell at River Yi</span><br>
-                            👤 駱賓王 | <span class="who">Luo Binwang (Tang, 640? - 684)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            易水送別 | <span class="name">Farewell at River Yi</span><br>
+                            駱賓王 | <span class="who">Luo Binwang (Tang, 640? - 684)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">此地別燕丹<br>壮士髪衝冠<br>昔時人已没<br>今日水猶寒</span><br><br>
                                 <span class="en">From here Prince Dan the hero Jing did send<br>Who stood the hair beneath all caps on end<br>Long dead and buried are the men of old<br>But still the river waters run as cold</span>
                                 <details>
@@ -1768,9 +1798,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Reflecting / Looking Back" data-title="Pondering the Past at the Wu Palace" data-poet="Chen Yu" data-poet-zh="陳羽" data-life="Tang, ca 752 - ??">
                             <button type="button"><span>Pondering the Past at the Wu Palace</span> <span lang="ja">呉城覧古</span> <span>Chen Yu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 呉城覧古 | <span class="name">Pondering the Past at the Wu Palace</span><br>
-                            👤 陳羽 | <span class="who">Chen Yu (Tang, ca 752 - ??)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            呉城覧古 | <span class="name">Pondering the Past at the Wu Palace</span><br>
+                            陳羽 | <span class="who">Chen Yu (Tang, ca 752 - ??)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">呉王旧国水煙空<br>香径無人欄葉紅<br>春色似憐歌舞地<br>年年先発館娃宮</span><br><br>
                                 <span class="en">The ancient realm of Wu, o'er which but empty mist now reigns<br>The crimson orchid leaves, and fragrance on deserted lanes<br>The spring appears to pity where the maidens danced and sang<br>Each year, the site of Xi Shi's palace first its colors stains</span>
                                 <details>
@@ -1782,9 +1812,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Reflecting / Looking Back" data-title="Bian River Song" data-poet="Li Yi" data-poet-zh="李益" data-life="Tang, 748 - 829">
                             <button type="button"><span>Bian River Song</span> <span lang="ja">汴河曲</span> <span>Li Yi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 汴河曲 | <span class="name">Bian River Song</span><br>
-                            👤 李益 | <span class="who">Li Yi (Tang, 748 - 829)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            汴河曲 | <span class="name">Bian River Song</span><br>
+                            李益 | <span class="who">Li Yi (Tang, 748 - 829)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">汴水東流無限春<br>隋家宮闕己成塵<br>行人莫上長堤望<br>風起楊花愁殺人</span><br><br>
                                 <span class="en">The river Bian still eastward flows, and springtime has no bound<br>The palace Sui long since reduced to dust upon the ground<br>O stranger, do not climb the levee bank to see the view<br>The willow fuzz afloat in wind will break your heart in two!</span>
                                 <details>
@@ -1796,9 +1826,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Reflecting / Looking Back" data-title="Jingu Villa" data-poet="Du Mu" data-poet-zh="杜牧" data-life="Tang, 803 - 852">
                             <button type="button"><span>Jingu Villa</span> <span lang="ja">金谷園</span> <span>Du Mu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 金谷園 | <span class="name">Jingu Villa</span><br>
-                            👤 杜牧 | <span class="who">Du Mu</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            金谷園 | <span class="name">Jingu Villa</span><br>
+                            杜牧 | <span class="who">Du Mu</span><br>
+                            <br>
                                 <span class="zh" lang="ja">繁華事散逐香塵<br>流水無情草自春<br>日暮東風怨啼鳥<br>落花猶似墜樓人</span><br><br>
                                 <span class="en">'Tis gone the way of incense ash, the lavish banquet room<br>Emotionless the river runs, unconscious comes the spring<br>At eve, in eastern wind, of spite the songbirds seem to sing<br>Each blossom dropping like a lady leaping to her doom</span>
                                 <details>
@@ -1810,9 +1840,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Reflecting / Looking Back" data-title="Poem Composed in the Southern Xiang District" data-poet="Dai Shulun" data-poet-zh="戴叔倫" data-life="Tang, 732 - 789">
                             <button type="button"><span>Poem Composed in the Southern Xiang District</span> <span lang="ja">湘南即事</span> <span>Dai Shulun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 湘南即事 | <span class="name">Poem Composed in the Southern Xiang District</span><br>
-                            👤 戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            湘南即事 | <span class="name">Poem Composed in the Southern Xiang District</span><br>
+                            戴叔倫 | <span class="who">Dai Shulun (Tang, 732 - 789)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">盧橘花開楓葉衰<br>出門何処望京師<br>沅湘日夜東流去<br>不為愁人住少時</span><br><br>
                                 <span class="en">The citrus flowers open as the maple leaves decay<br>I look to find the capital, but know not which the way<br>The rivers Yuan and Xiang just eastward run both day and night<br>And never for a wretched man their flow a moment stay</span>
                                 <details>
@@ -1827,9 +1857,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Portending" data-title="Leyou Plateau" data-poet="Li Shangyin" data-poet-zh="李商隐" data-life="Tang, 812 - 858">
                             <button type="button"><span>Leyou Plateau</span> <span lang="ja">楽遊原</span> <span>Li Shangyin</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 楽遊原 | <span class="name">Leyou Plateau</span><br>
-                            👤 李商隠 | <span class="who">Li Shangyin (Tang, 812 - 858)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            楽遊原 | <span class="name">Leyou Plateau</span><br>
+                            李商隠 | <span class="who">Li Shangyin (Tang, 812 - 858)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">向晩意不適<br>駆車登古原<br>夕陽無限好<br>只是近黄昏</span><br><br>
                                 <span class="en">As evening nears, myself I feel beside<br>And to the old plateau go for a ride<br>The setting sun so infinitely fine<br>And yet that twilight's imminent, a sign</span>
                                 <details>
@@ -1841,9 +1871,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Portending" data-title="Spring Day" data-poet="Chao Chongzhi" data-poet-zh="晁冲之" data-life="Northern Song, dates uncertain">
                             <button type="button"><span>Spring Day</span> <span lang="ja">春日</span> <span>Chao Chongzhi</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春日 | <span class="name">Spring Day</span><br>
-                            👤 晁冲之 | <span class="who">Chao Chongzhi (Northern Song, dates uncertain)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春日 | <span class="name">Spring Day</span><br>
+                            晁冲之 | <span class="who">Chao Chongzhi (Northern Song, dates uncertain)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">陰陰渓曲緑交加<br>小雨翻萍上浅沙<br>鵝鴨不知春去尽<br>争随流水趁桃花</span><br><br>
                                 <span class="en">A shady winding stream, with hues of green all overlain<br>Fine pebbles dance on lily pads when pelted by the rain<br>That spring is gone, the waterfowl completely unaware<br>Still vie to ride the currents, chasing petals peach in vain</span>
                                 <details>
@@ -1855,9 +1885,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Portending" data-title="The Zui Levee Willows" data-poet="Du Mu" data-poet-zh="杜牧" data-life="Tang, 803 - 852">
                             <button type="button"><span>The Zui Levee Willows</span> <span lang="ja">隋堤柳</span> <span>Du Mu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 隋堤柳 | <span class="name">The Zui Levee Willows</span><br>
-                            👤 杜牧 | <span class="who">Du Mu (Tang, 803 - 852)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            隋堤柳 | <span class="name">The Zui Levee Willows</span><br>
+                            杜牧 | <span class="who">Du Mu (Tang, 803 - 852)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">夹岸垂楊三百里<br>祇応図画最相宜<br>自嫌流落西帰疾<br>不見東風二月時</span><br><br>
                                 <span class="en">Three-hundred leagues the willows weep, on both the banks aligned<br>No better subject for a painting could an artist find<br>Chagrined am I, returning west perforce in such a rush<br>And not to see them wave in vernal eastern winds resigned.</span>
                                 <details>
@@ -1872,9 +1902,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Temple-Going" data-title="Summering at Xiangshan Temple" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Summering at Xiangshan Temple</span> <span lang="ja">香山寺避暑</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 香山寺避暑 | <span class="name">Summering at Xiangshan Temple</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            香山寺避暑 | <span class="name">Summering at Xiangshan Temple</span><br>
+                            白居易 | <span class="who">Bai Juyi</span><br>
+                            <br>
                                 <span class="zh" lang="ja">六月灘声如猛雨<br>香山楼北暢師房<br>夜深起凭闌干立<br>満耳潺湲満面涼</span><br><br>
                                 <span class="en">In summertime a rushing stream resounds like rain severe<br>The abbot's room is situated to the temple's rear<br>The dead of night, I rise and o'er the balc'ny railing lean<br>Refreshing breezes flood my face, the rapids flood my ear</span>
                                 <details>
@@ -1886,9 +1916,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Temple-Going" data-title="Xiangji Temple" data-poet="Wang Wei" data-poet-zh="王維" data-life="Tang, 699 - 759">
                             <button type="button"><span>Xiangji Temple</span> <span lang="ja">香積寺</span> <span>Wang Wei</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 香積寺 | <span class="name">Xiangji Temple</span><br>
-                            👤 王維 | <span class="who">Wang Wei</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            香積寺 | <span class="name">Xiangji Temple</span><br>
+                            王維 | <span class="who">Wang Wei</span><br>
+                            <br>
                                 <span class="zh" lang="ja">不知香積寺<br>数里入雲峰<br>古木無人径<br>深山何処鐘<br>泉声咽危石<br>日色冷青松<br>薄暮空潭曲<br>安禅制毒竜</span><br><br>
                                 <span class="en">Just where the temple was, I was unsure<br>'Twas leagues up t’ward the peaks where clouds upwell<br>Along deserted paths were ancient trees<br>From someplace in the woods, a distant knell<br>A spring was sobbing 'midst the craggy rocks<br>The sun-beams hard against the pine-green fell<br>In fading light, beside a placid pond<br>Where meditating monks their dragons quell</span>
                                 <details>
@@ -1900,9 +1930,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Temple-Going" data-title="Sweltering Heat - Written on the Wall of Master Hengji&#x27;s Cell" data-poet="Bai Juyi" data-poet-zh="白居易" data-life="Tang, 772 - 846">
                             <button type="button"><span>Sweltering Heat - Written on the Wall of Master Hengji's Cell</span> <span lang="ja">苦熱題恒寂師禅室</span> <span>Bai Juyi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 苦熱題恒寂師禅室 | <span class="name">Sweltering Heat - Written on the Wall of Master Hengji's Cell</span><br>
-                            👤 白居易 | <span class="who">Bai Juyi</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            苦熱題恒寂師禅室 | <span class="name">Sweltering Heat - Written on the Wall of Master Hengji's Cell</span><br>
+                            白居易 | <span class="who">Bai Juyi</span><br>
+                            <br>
                                 <span class="zh" lang="ja">人人避暑走如狂<br>独有禅師不出房<br>可是禅房無熱到<br>但能心静即身涼</span><br><br>
                                 <span class="en">When all are out and madly run about to flee the heat<br>The abbot, meditating, never exits his retreat<br>It's not that hotness fails to infiltrate the master's cell<br>If soul is stilled, then body, with an inner cool replete</span>
                                 <details>
@@ -1914,9 +1944,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Temple-Going" data-title="Master Shenjing&#x27;s Temple" data-poet="Wei Yingwu" data-poet-zh="韋応物" data-life="Tang, 737 - 791">
                             <button type="button"><span>Master Shenjing's Temple</span> <span lang="ja">神静師院</span> <span>Wei Yingwu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 神静師院 | <span class="name">Master Shenjing's Temple</span><br>
-                            👤 韋応物 | <span class="who">Wei Yingwu (Tang, 737 - 791)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            神静師院 | <span class="name">Master Shenjing's Temple</span><br>
+                            韋応物 | <span class="who">Wei Yingwu (Tang, 737 - 791)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">青苔幽巷遍<br>新林露気微<br>経声在深竹<br>高斎独掩扉<br>憩樹愛嵐嶺<br>聴禽悦朝暉<br>方耽静中趣<br>自与塵事違</span><br><br>
                                 <span class="en">Remote the place, with mossy cover spread<br>On newborn leaves bedewed, a glisten slight<br>Through dense bamboo, the sound of sutras read<br>The isolated temple's gate shut tight<br>'Neath trees I rest, the stormy peaks admire<br>In chirping birds and morning sun delight<br>To steep in pure tranquillity aspire<br>From things mundane, spontaneous respite</span>
                                 <details>
@@ -1931,9 +1961,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Resenting" data-title="Spring Chagrin" data-poet="Kou Zhun" data-poet-zh="寇準" data-life="Northern Song, 961/2 - 1023">
                             <button type="button"><span>Spring Chagrin</span> <span lang="ja">春恨</span> <span>Kou Zhun</span> <span>Northern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春恨 | <span class="name">Spring Chagrin</span><br>
-                            👤 寇準 | <span class="who">Kou Zhun (Northern Song, 961/2 - 1023)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春恨 | <span class="name">Spring Chagrin</span><br>
+                            寇準 | <span class="who">Kou Zhun (Northern Song, 961/2 - 1023)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">侵階草色蓮朝雨<br>満地梨花昨夜風<br>蜀魄不来春寂寞<br>楚魂吟夜月朦朧</span><br><br>
                                 <span class="en">The weedy green invades the steps as rains each morning fall<br>The ground all strewn with pear tree blossoms downed by last night's gales<br>A lonely season is a spring without the cuckoo's call<br>The poet's ghost recites at night, the moon in misted veils</span>
                                 <details>
@@ -1945,9 +1975,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Resenting" data-title="Autumn Bitterness in Western Palace" data-poet="Wang Changling" data-poet-zh="王昌齢" data-life="Tang, 698 - 756">
                             <button type="button"><span>Autumn Bitterness in Western Palace</span> <span lang="ja">西宮秋怨</span> <span>Wang Changling</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 西宮秋怨 | <span class="name">Autumn Bitterness in Western Palace</span><br>
-                            👤 王昌齢 | <span class="who">Wang Changling (698 - 756)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            西宮秋怨 | <span class="name">Autumn Bitterness in Western Palace</span><br>
+                            王昌齢 | <span class="who">Wang Changling (698 - 756)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">芙蓉不及美人粧<br>水殿風來珠翠香<br>卻恨含情掩秋扇<br>空懸明月待君王</span><br><br>
                                 <span class="en">A belle adorned, not even lotus flowers can compare<br>From o'er the pond a breeze arrives to scent bejeweled hair<br>And yet resentfully she hides her face with needless fan<br>In vain awaits her lord, the wasted moon hung in the air</span>
                                 <details>
@@ -1959,9 +1989,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Resenting" data-title="Spring Chagrin" data-poet="Liu Fangping" data-poet-zh="劉方平" data-life="Tang, ? - ca. 779">
                             <button type="button"><span>Spring Chagrin</span> <span lang="ja">春怨</span> <span>Liu Fangping</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 春怨 | <span class="name">Spring Chagrin</span><br>
-                            👤 劉方平 | <span class="who">Liu Fangping (Tang, ? - ca. 779)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            春怨 | <span class="name">Spring Chagrin</span><br>
+                            劉方平 | <span class="who">Liu Fangping (Tang, ? - ca. 779)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">紗窗日落漸黄昏<br>金屋無人看涙痕<br>寂寞空庭春欲晩<br>梨花満地不開門</span><br><br>
                                 <span class="en">Outside the silken curtain sets the sun, and dusk is nigh<br>There's no one in the gilded room the tracks of tears to spy<br>Forlorn, the garden empty, springtime's hour becoming late<br>The ground bestrewn with pear-tree flow'rs, unopened stays the gate</span>
                                 <details>
@@ -1976,9 +2006,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Climbing Towers" data-title="Climbing White Stork Tower" data-poet="Wang Zhihuan" data-poet-zh="王之渙" data-life="Tang, ca. 688 - 742">
                             <button type="button"><span>Climbing White Stork Tower</span> <span lang="ja">登鸛鵲楼</span> <span>Wang Zhihuan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 登鸛鵲楼 | <span class="name">Climbing White Stork Tower</span><br>
-                            👤 王之渙 | <span class="who">Wang Zhihuan (Tang, ca. 688 - 742)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            登鸛鵲楼 | <span class="name">Climbing White Stork Tower</span><br>
+                            王之渙 | <span class="who">Wang Zhihuan (Tang, ca. 688 - 742)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">白日依山尽<br>黄河入海流<br>欲窮千里目<br>更上一層楼</span><br><br>
                                 <span class="en">The white-west sun behind the mountain goes<br>Into the sea the Yellow River flows<br>I yearn to see a thousand leagues afore<br>And so decide to climb another floor</span>
                                 <details>
@@ -1990,9 +2020,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Climbing Towers" data-title="Yellow Crane Tower" data-poet="Cui Hao" data-poet-zh="崔顥" data-life="Tang, 704? - 754">
                             <button type="button"><span>Yellow Crane Tower</span> <span lang="ja">黄鶴楼</span> <span>Cui Hao</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 黄鶴楼 | <span class="name">Yellow Crane Tower</span><br>
-                            👤 崔顥 | <span class="who">Cui Hao (704? - 754)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            黄鶴楼 | <span class="name">Yellow Crane Tower</span><br>
+                            崔顥 | <span class="who">Cui Hao (704? - 754)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">昔人已乗黄鶴去<br>此地空餘黄鶴楼<br>黄鶴一去不復返<br>白雲千載空悠悠<br>晴川歴歴漢陽樹<br>芳草萋萋鸚鵡洲<br>日暮郷関何處是<br>煙波江上使人愁</span><br><br>
                                 <span class="en">The olden wizard rode the yellow crane and flew away<br>And on this spot was built a tower left to idly stay<br>The bird, once flown, was gone, and never, ever reappeared<br>A thousand years, just clouds of white in empty skies astray<br>Far down the river stand the trees of Hanyang, clear as day<br>On Parrot Isle the flora grow a most profusive way<br>In waning light I seek in vain the town where I was born<br>The mists and swirling waters stirring in my heart dismay</span>
                                 <details>
@@ -2004,9 +2034,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Climbing Towers" data-title="Prince Teng Tower" data-poet="Wang Bo" data-poet-zh="王勃" data-life="Tang, 650 - 676">
                             <button type="button"><span>Prince Teng Tower</span> <span lang="ja">滕王閣</span> <span>Wang Bo</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 滕王閣 | <span class="name">Prince Teng Tower</span><br>
-                            👤 王勃 | <span class="who">Wang Bo (650 - 676)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            滕王閣 | <span class="name">Prince Teng Tower</span><br>
+                            王勃 | <span class="who">Wang Bo (650 - 676)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">滕王高閣臨江渚<br>珮玉鳴鸞罷歌舞<br>畫棟朝飛南浦雲<br>珠簾暮捲西山雨<br>閒雲潭影日悠悠<br>物換星移幾度秋<br>閣中帝子今何在<br>檻外長江空自流</span><br><br>
                                 <span class="en">The lofty Prince Teng Tower overlooks the River Gan<br>No more the royal banquets, guests who noblest trinkets don<br>In morn, the painted beams were kissed by clouds off to the south<br>In eve, the screens were furled, and western hills were rained upon<br>The care-less clouds, in pools reflected, ever come and go<br>But things do change, as stars revolve and years elapse below<br>The namesake of this palace take, wherever is he now?<br>Outside the rail, the long, long river dumbly runs its flow</span>
                                 <details>
@@ -2018,9 +2048,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="summer" data-theme="Climbing Towers" data-title="Hearing a Flute on Yellow Crane Tower with Officer Shiqin" data-poet="Li Bai" data-poet-zh="李白" data-life="Tang, 701 - 762">
                             <button type="button"><span>Hearing a Flute on Yellow Crane Tower with Officer Shiqin</span> <span lang="ja">与史郎中欽聴黄鶴楼上吹笛</span> <span>Li Bai</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 与史郎中欽聴黄鶴楼上吹笛 | <span class="name">Hearing a Flute on Yellow Crane Tower with Officer Shiqin</span><br>
-                            👤 李白 | <span class="who">Li Bai</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            与史郎中欽聴黄鶴楼上吹笛 | <span class="name">Hearing a Flute on Yellow Crane Tower with Officer Shiqin</span><br>
+                            李白 | <span class="who">Li Bai</span><br>
+                            <br>
                                 <span class="zh" lang="ja">一為遷客去長沙<br>西望長安不見家<br>黄鶴楼中吹玉笛<br>江城五月落梅花</span><br><br>
                                 <span class="en">Summar'ly exiled, put aboard a boat for Changsha bound<br>A westward look t'ward Changan finds my house not to be found<br>Around the heron's tower floats a fluted melody<br>A river town in May, and plum-tree blossoms hit the ground</span>
                                 <details>
@@ -2032,9 +2062,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Climbing Towers" data-title="Farewell to Spring" data-poet="Liu Yuxi" data-poet-zh="劉禹錫" data-life="Tang, 772 - 842">
                             <button type="button"><span>Farewell to Spring</span> <span lang="ja">送春詞</span> <span>Liu Yuxi</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 送春詞 | <span class="name">Farewell to Spring</span><br>
-                            👤 劉禹錫 | <span class="who">Liu Yuxi (Tang, 772 - 842)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            送春詞 | <span class="name">Farewell to Spring</span><br>
+                            劉禹錫 | <span class="who">Liu Yuxi (Tang, 772 - 842)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">昨来楼上迎春処<br>今日登楼又送帰<br>蘭蕊残妝含露泣<br>柳条長袖向風揮<br>佳人対鏡容顔改<br>楚客臨江心事違<br>万古至今同此恨<br>無如一酔尽忘機</span><br><br>
                                 <span class="en">'Twas on this tow'r I greeted spring's arrival some time back<br>'Tis on this tow'r again I bid farewell to it today<br>The orchid smears her pistil's makeup crying tears of dew<br>The willow waves her slender arms to winds that blow her way<br>The beauty sees her beauty fade upon the mirror’s face<br>The trav'ller finds his will the Yangtze never will obey<br>From time untold 'til now the lamentation is the same<br>'Tis best to drink and worldly thinking out of mind convey</span>
                                 <details>
@@ -2046,9 +2076,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Climbing Towers" data-title="Atop the Pagoda in Dacien Temple (Dayan Pagoda)" data-poet="Jing Shu" data-poet-zh="荊叔" data-life="Tang, ? - ?">
                             <button type="button"><span>Atop the Pagoda in Dacien Temple (Dayan Pagoda)</span> <span lang="ja">題慈恩塔</span> <span>Jing Shu</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 題慈恩塔 | <span class="name">Atop the Pagoda in Dacien Temple (Dayan Pagoda)</span><br>
-                            👤 荊叔 | <span class="who">Jing Shu (Tang, ? - ?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            題慈恩塔 | <span class="name">Atop the Pagoda in Dacien Temple (Dayan Pagoda)</span><br>
+                            荊叔 | <span class="who">Jing Shu (Tang, ? - ?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">漢国山河在<br>秦陵草樹深<br>暮雲千里色<br>無処不傷心</span><br><br>
                                 <span class="en">From Han, but hills and rivers still remain<br>The emp'ror's tomb 'neath wood and grasses hid<br>A thousand leagues of clouds with sunset stain<br>And not a spot of melancholy rid</span>
                                 <details>
@@ -2060,9 +2090,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="fall" data-theme="Climbing Towers" data-title="The Eastern Tower of Xianyang Castle" data-poet="Xu Hun" data-poet-zh="許渾" data-life="Tang, 791 - 854">
                             <button type="button"><span>The Eastern Tower of Xianyang Castle</span> <span lang="ja">咸陽城東楼</span> <span>Xu Hun</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 咸陽城東楼 | <span class="name">The Eastern Tower of Xianyang Castle</span><br>
-                            👤 許渾 | <span class="who">Xu Hun (Tang, 791 - 854)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            咸陽城東楼 | <span class="name">The Eastern Tower of Xianyang Castle</span><br>
+                            許渾 | <span class="who">Xu Hun (Tang, 791 - 854)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">一上高城万里愁<br>蒹葭楊柳似汀洲<br>渓雲初起日沈閣<br>山雨欲来風満楼<br>鳥下緑蕪秦苑暮<br>蝉鳴黄葉漢宮秋<br>行人莫問当年事<br>故国東来渭水流</span><br><br>
                                 <span class="en">Once up on top, ten thousand leagues of saddening terrain<br>Resembling channel islands in its willow, reed, and cane<br>In valleys, mists arise, the sun behind a temple sinks<br>The tower filled with wind as from the hills approaches rain<br>An ev'ning Qin, with birds alighting on the field of green<br>Or autumn Han, cicadas moan the golden leaves between<br>O stranger do not ask about events of bygone times<br>The river Wei still eastward runs where capitals had been</span>
                                 <details>
@@ -2074,9 +2104,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Climbing Towers" data-title="Cong Tower" data-poet="Li Yuan" data-poet-zh="李遠" data-life="Tang, ? - ca. 860">
                             <button type="button"><span>Cong Tower</span> <span lang="ja">叢台</span> <span>Li Yuan</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 叢台 | <span class="name">Cong Tower</span><br>
-                            👤 李遠 | <span class="who">Li Yuan (Tang, ? - ca. 860)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            叢台 | <span class="name">Cong Tower</span><br>
+                            李遠 | <span class="who">Li Yuan (Tang, ? - ca. 860)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">有客新従趙地回<br>自言曾上古叢台<br>雲遮襄国天辺去<br>樹繞漳河地裏来<br>弦管變成山鳥哢<br>綺羅留作野花開<br>金輿玉輦無行蹟<br>風雨惟知長綠苔</span><br><br>
                                 <span class="en">A man I met returned from kingdom Zhao but recently<br>Who said he once had climbed the tower Cong, the view to see<br>The sight of Xiang was blocked by clouds that stretched to heaven's edge<br>The river Zhang was closely lined with stands of earth-born tree<br>The lute and zither music, song of mountain birds became<br>In meadow flower petals, silk and satin robes remain<br>No word about the whereabouts of gilded palanquin<br>To grow the mosses green is all they know, the wind and rain</span>
                                 <details>
@@ -2091,9 +2121,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Hermits" data-title="To the Hermit Gao in the Mountains" data-poet="Meng Guan" data-poet-zh="孟貫" data-life="Wudai, ? - ?">
                             <button type="button"><span>To the Hermit Gao in the Mountains</span> <span lang="ja">寄山中高逸人</span> <span>Meng Guan</span> <span>Wudai</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 寄山中高逸人 | <span class="name">To the Hermit Gao in the Mountains</span><br>
-                            👤 孟貫 | <span class="who">Meng Guan (Wudai, ? - ?)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            寄山中高逸人 | <span class="name">To the Hermit Gao in the Mountains</span><br>
+                            孟貫 | <span class="who">Meng Guan (Wudai, ? - ?)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">煙霞多放曠<br>嘯詠是尋常<br>猿共摘山果<br>僧隣住石房<br>躡雲双屐冷<br>採薬一身香<br>我憶相逢夜<br>松淵月色涼</span><br><br>
                                 <span class="en">The smoky mists, so uninhibited<br>To odes compose and sing is but routine<br>And gather nuts with monkeys in the wood<br>Midst monks reside, a cavern make your room<br>In clogs the colder for the clouds they tread<br>To harvest herbs your body that perfume<br>The night we met forget I never could<br>The pond-side pines, the moon a look pristine</span>
                                 <details>
@@ -2105,9 +2135,9 @@ hr {
                         <div class="tooltip-section3 entry" data-poem-season="spring" data-theme="Hermits" data-title="The Mount Lu Hermit" data-poet="Du Xunhe" data-poet-zh="杜荀鶴" data-life="Tang, 846 - 904">
                             <button type="button"><span>The Mount Lu Hermit</span> <span lang="ja">廬岳隠者</span> <span>Du Xunhe</span> <span>Tang</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 廬岳隠者 | <span class="name">The Mount Lu Hermit</span><br>
-                            👤 杜荀鶴 | <span class="who">Du Xunhe (846 - 904)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            廬岳隠者 | <span class="name">The Mount Lu Hermit</span><br>
+                            杜荀鶴 | <span class="who">Du Xunhe (846 - 904)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">見説来居此<br>未嘗離洞門<br>結茅遮雨露<br>採薬給晨昏<br>古樹藤纏殺<br>春泉鹿過渾<br>悠悠無一事<br>不似属乾坤</span><br><br>
                                 <span class="en">I'm told that since you chose to here reside<br>You've never left this mountainside retreat<br>A roof of woven reed to ward off rain<br>And herbs you pick both morn and eve to eat<br>Wistarias round age-old tree-trunks coil<br>And crossing deer the springtime streams becloud<br>Of all vexatious things the place devoid<br>With air of neither heav'n nor earth endowed</span>
                                 <details>
@@ -2119,9 +2149,9 @@ hr {
                         <div class="tooltip-section3 entry" data-theme="Hermits" data-title="In Northern Mountains" data-poet="Liu Kezhuang" data-poet-zh="劉克荘" data-life="Southern Song, 1187 - 1269">
                             <button type="button"><span>In Northern Mountains</span> <span lang="ja">北山作</span> <span>Liu Kezhuang</span> <span>Southern Song</span></button>
                             <div class="custom-tooltip">
-                            ✏️ 北山作 | <span class="name">In Northern Mountains</span><br>
-                            👤 劉克荘 | <span class="who">Liu Kezhuang (Southern Song, 1187 - 1269)</span><br>
-                            〰️〰️〰️〰️〰️<br>
+                            北山作 | <span class="name">In Northern Mountains</span><br>
+                            劉克荘 | <span class="who">Liu Kezhuang (Southern Song, 1187 - 1269)</span><br>
+                            <br>
                                 <span class="zh" lang="ja">骨法枯間甚<br>惟堪作隠君<br>山行忘路脈<br>野坐認天文<br>字痩偏題石<br>詩寒半説雲<br>近来乃喜聵<br>閑事不曾聞</span><br><br>
                                 <span class="en">My frame emaciated in extreme<br>But nonetheless to hermit life inured<br>I climb the hills, forget the pathways back<br>In meadows sit and gaze at heaven's word<br>Or scratch some odes in scrawny script on stone<br>The verses cold, in half to clouds referred<br>And recently rejoice in duller ears<br>That let all petty patter pass unheard</span>
                                 <details>
@@ -2196,7 +2226,7 @@ hr {
         const notes = copy('notes');
         const line = () => document.createElement('br');
         poemBox.querySelector('.custom-tooltip').replaceChildren(
-            '✏️ ', ...copy('name'), line(), '👤 ', ...copy('who'), ...(notes.length ? [line(), ...notes] : [])
+            ...copy('name'), line(), ...copy('who'), ...(notes.length ? [line(), ...notes] : [])
         );
         sections[1].scrollTop = 0;
     }
@@ -2226,7 +2256,7 @@ hr {
     const entriesBox = document.querySelector('.entries');
     const entries = [...document.querySelectorAll('.entry')];
     const contents = document.querySelector('.contents');
-    const jump = document.querySelector('.jump');
+    const jumpList = document.querySelector('.jump-list');
     const sortTitle = entry => entry.dataset.title.replace(/^(The|A) /, '');
     const byTitle = (a, b) => sortTitle(a).localeCompare(sortTitle(b), 'en');
     const views = {
@@ -2250,7 +2280,8 @@ hr {
 
         entriesBox.querySelectorAll('.group').forEach(group => group.remove());
         contents.replaceChildren();
-        jump.replaceChildren(new Option('Go to…', ''));
+        jumpList.replaceChildren();
+        jumpList.classList.toggle('letters', name === 'title');
 
         for (const [key, members] of groups) {
             const group = document.createElement('section');
@@ -2270,7 +2301,7 @@ hr {
             link.href = '#' + group.id;
             link.textContent = key;
             contents.append(link);
-            jump.append(new Option(key, group.id));
+            jumpList.append(link.cloneNode(true));
         }
 
         document.querySelectorAll('[data-view]').forEach(button => {
@@ -2284,16 +2315,18 @@ hr {
         sections[2].scrollTo({ top: top, behavior: 'smooth' });
     }
 
-    jump.addEventListener('change', () => {
-        if (jump.value) goToGroup(jump.value);
-        jump.value = '';
-    });
-
     document.addEventListener('click', event => {
         if (event.target === closeButton) {
             const title = closeButton.closest('.tooltip-section3').querySelector('button');
             closeCards();
             title.focus({ preventScroll: true });
+            return;
+        }
+        const contentsLink = event.target.closest('.contents a, .jump-list a');
+        if (contentsLink) {
+            event.preventDefault();
+            closeCards();
+            goToGroup(contentsLink.getAttribute('href').slice(1));
             return;
         }
         if (event.target.closest('.custom-tooltip')) return;
@@ -2320,13 +2353,6 @@ hr {
         const view = event.target.closest('[data-view]')?.dataset.view;
         if (view) return arrange(view);
 
-        const contentsLink = event.target.closest('.contents a');
-        if (contentsLink) {
-            event.preventDefault();
-            goToGroup(contentsLink.getAttribute('href').slice(1));
-            return;
-        }
-
         const link = event.target.closest('a[href^="#section"]');
         if (link) {
             event.preventDefault();
@@ -2336,7 +2362,6 @@ hr {
 
     document.addEventListener('keydown', event => {
         if (event.key === 'Escape') closeCards();
-        if (event.target.closest('select')) return;
         if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
             event.preventDefault();
             closeCards();
